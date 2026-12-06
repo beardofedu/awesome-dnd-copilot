@@ -60,11 +60,14 @@ fictional examples must be replaced or removed before publishing real content.
 
 ## Placement and safeguards
 
-Omit `--starter`, `--agent`, or `--kit` to skip them; repeat `--agent` and
-`--kit` for multiple selections. For DM installs, `--profile` is required.
-Profiles install as the single
-`.github/copilot-instructions.md`, agents under `.github/agents/`, and whole
-kits under `.github/session-kits/`. Any kit workflow files remain templates
+Omit `--starter`, `--agent`, `--kit`, `--prompt`, or `--skill` to skip them;
+repeat any of them for multiple selections. For DM installs, `--profile` is
+required. Profiles install as the single
+`.github/copilot-instructions.md`, agents under `.github/agents/`, whole
+kits under `.github/session-kits/`, prompt files under `.github/prompts/`, and
+whole skills under `.github/skills/<name>/`. A skill that wraps a session kit
+is refused unless that kit is also selected or already installed in the
+destination. `--list` shows prompt and skill identifiers. Any kit workflow files remain templates
 inside that kit, never under `.github/workflows/`. The empty starter installs
 its README, metadata, and DM workspace at the destination root. Kit samples are
 fictional, not approved canon. The installer does not create a GitHub repository,

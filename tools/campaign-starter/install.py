@@ -14,6 +14,7 @@ TEMPLATE = PurePosixPath("campaign-creation/templates/campaign-starter")
 PLAYER_TEMPLATE = PurePosixPath("campaign-creation/templates/player-starter")
 SITE_TEMPLATE = PurePosixPath("campaign-creation/templates/campaign-player-site")
 FILE_REFERENCE = re.compile(r"`([A-Za-z0-9_][A-Za-z0-9_./-]*)`")
+REQUIRES_KIT = re.compile(r"^\s+requires-kit:\s*([a-z0-9][a-z0-9-]*)\s*$", re.MULTILINE)
 
 
 class InstallError(Exception):
@@ -79,14 +80,18 @@ def complete_kit(source, files):
     return True
 
 
-def discover(source):
+def committed_paths(source):
     check_no_symlinks(source)
     try:
         result = subprocess.run(["git", "-C", str(source), "ls-tree", "-r", "--name-only", "-z", "HEAD"],
                                 check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     except (OSError, subprocess.CalledProcessError) as exc:
         raise InstallError(f"Cannot enumerate committed source files: {exc}") from exc
-    paths = [clean_relative(os.fsdecode(p)) for p in result.stdout.split(b"\0") if p]
+    return [clean_relative(os.fsdecode(p)) for p in result.stdout.split(b"\0") if p]
+
+
+def discover(source):
+    paths = committed_paths(source)
     license_path = PurePosixPath("LICENSE")
     if license_path not in paths:
         raise InstallError("No committed root LICENSE found")
@@ -109,8 +114,34 @@ def discover(source):
     return profiles, agents, kits, starter, player_starter, player_site, license_path
 
 
+def discover_customizations(source):
+    """Return committed prompt files and complete Agent Skills by identifier."""
+    prompts, skills = {}, {}
+    for path in committed_paths(source):
+        parts = path.parts
+        if len(parts) == 3 and parts[1] == "prompts" and parts[2].endswith(".prompt.md"):
+            prompts[f"{parts[0]}/{parts[2]}"] = path
+        elif len(parts) >= 4 and parts[1] == "skills":
+            skills.setdefault(f"{parts[0]}/{parts[2]}", []).append(path)
+    skills = {name: files for name, files in skills.items()
+              if any(len(path.parts) == 4 and path.name == "SKILL.md" for path in files)}
+    return prompts, skills
+
+
+def required_kit(source, skill_files):
+    """Return the session kit a skill declares in `metadata.requires-kit`, if any."""
+    skill = next(path for path in skill_files if len(path.parts) == 4 and path.name == "SKILL.md")
+    try:
+        text = Path(source).joinpath(*skill.parts).read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise InstallError(f"Cannot read {skill}: {exc}") from exc
+    front = text.split("\n---\n", 1)[0] if text.startswith("---\n") else ""
+    match = REQUIRES_KIT.search(front)
+    return match.group(1) if match else None
+
+
 def plan(source, destination, profile, agent_names, kit_names, with_starter,
-         with_player_starter=False, with_player_site=False):
+         with_player_starter=False, with_player_site=False, prompt_names=(), skill_names=()):
     if (with_player_starter or with_player_site) and (profile is not None or with_starter):
         raise InstallError("Player templates cannot be combined with a DM --profile or --starter")
     if profile is None and not (with_player_starter or with_player_site):
@@ -145,6 +176,25 @@ def plan(source, destination, profile, agent_names, kit_names, with_starter,
         for path in kits[name]:
             mappings.append((path, PurePosixPath(".github/session-kits") / path.parts[2] /
                              path.relative_to(PurePosixPath(*path.parts[:3]))))
+    if prompt_names or skill_names:
+        prompts, skills = discover_customizations(source)
+        selected_kits = {name.split("/", 1)[-1] for name in kit_names}
+        for name in prompt_names:
+            if name not in prompts:
+                raise InstallError(f"Unknown prompt file: {name}")
+            mappings.append((prompts[name], PurePosixPath(".github/prompts") / prompts[name].name))
+        for name in skill_names:
+            if name not in skills:
+                raise InstallError(f"Unknown or incomplete skill: {name}")
+            kit = required_kit(source, skills[name])
+            if (kit and kit not in selected_kits
+                    and not destination.joinpath(".github", "session-kits", kit).is_dir()):
+                matches = sorted(k for k in kits if k.split("/", 1)[1] == kit)
+                hint = f"; add --kit {matches[0]}" if matches else ""
+                raise InstallError(f"Skill {name} requires the {kit} session kit{hint}")
+            for path in skills[name]:
+                mappings.append((path, PurePosixPath(".github/skills") / path.parts[2] /
+                                 path.relative_to(PurePosixPath(*path.parts[:3]))))
     if with_starter:
         if not starter:
             raise InstallError("No committed starter template found")
@@ -252,6 +302,10 @@ def main(argv=None):
     parser.add_argument("--profile", help="exactly one profile name")
     parser.add_argument("--agent", action="append", default=[], help="agent identifier; repeatable")
     parser.add_argument("--kit", action="append", default=[], help="complete kit identifier; repeatable")
+    parser.add_argument("--prompt", action="append", default=[],
+                        help="prompt file identifier, installed to .github/prompts/; repeatable")
+    parser.add_argument("--skill", action="append", default=[],
+                        help="Agent Skill identifier, installed to .github/skills/; repeatable")
     parser.add_argument("--starter", action="store_true", help="include the empty campaign starter")
     parser.add_argument("--player-starter", action="store_true",
                         help="include an empty player workspace and player instructions, without a DM profile")
@@ -261,11 +315,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.list:
-            if (args.destination or args.profile or args.agent or args.kit or args.starter
+            if (args.destination or args.profile or args.agent or args.kit or args.prompt
+                    or args.skill or args.starter
                     or args.player_starter or args.player_site or args.apply):
                 raise InstallError("--list cannot be combined with installation options")
             profiles, agents, kits, starter, player_starter, player_site, _ = discover(SOURCE)
-            for label, items in (("Profiles", profiles), ("Agents", agents), ("Complete kits", kits)):
+            prompts, skills = discover_customizations(SOURCE)
+            for label, items in (("Profiles", profiles), ("Agents", agents), ("Complete kits", kits),
+                                 ("Prompt files", prompts), ("Skills", skills)):
                 print(f"{label}:")
                 for name in sorted(items):
                     print(f"  {name}")
@@ -280,7 +337,7 @@ def main(argv=None):
         if sum(1 for arg in (argv if argv is not None else sys.argv[1:]) if arg == "--profile" or arg.startswith("--profile=")) > 1:
             raise InstallError("Specify --profile exactly once")
         entries = plan(SOURCE, args.destination, args.profile, args.agent, args.kit, args.starter,
-                       args.player_starter, args.player_site)
+                       args.player_starter, args.player_site, args.prompt, args.skill)
         print("Apply:" if args.apply else "Preview (no files written):")
         for src, dst, _ in entries:
             print(f"  {src} -> {dst}")
