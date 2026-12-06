@@ -25,6 +25,8 @@ permissions:
   contents: read
   issues: read
 timeout-minutes: 30
+concurrency:
+  job-discriminator: ${{ github.run_id }}
 engine: copilot
 tools:
   github:
