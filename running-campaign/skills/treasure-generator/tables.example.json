@@ -1,0 +1,47 @@
+{
+  "rules_version": "2024",
+  "tables": {
+    "smugglers-cache": {
+      "entries": [
+        {
+          "weight": 4,
+          "text": "A tarred eel-skin purse wedged under a rotten jetty plank.",
+          "coins": ["3d6x5 sp", "2d8 cp"]
+        },
+        {
+          "weight": 3,
+          "text": "A watertight crate stamped with a heron-and-key smuggler's mark.",
+          "coins": ["2d6x10 gp"],
+          "roll_on": ["sealed-crate"]
+        },
+        {
+          "weight": 2,
+          "text": "A drowned courier's satchel, strap still knotted to a mooring post.",
+          "coins": ["1d6x10 sp"],
+          "roll_on": ["oddments", "oddments"]
+        },
+        {
+          "weight": 1,
+          "text": "A hollow cypress knee packed with oilcloth bundles.",
+          "coins": ["4d6x10 gp"],
+          "roll_on": ["sealed-crate", "oddments"]
+        }
+      ]
+    },
+    "sealed-crate": {
+      "entries": [
+        { "weight": 3, "text": "Six jars of bog-myrtle resin wrapped in reed matting." },
+        { "weight": 2, "text": "A coil of silvered fishing line spun with marsh-spider silk.", "coins": ["1d4x25 gp"] },
+        { "weight": 1, "text": "A ledger in invented cipher listing debts owed by the Lowfen ferry guild.", "roll_on": ["oddments"] }
+      ]
+    },
+    "oddments": {
+      "entries": [
+        { "weight": 2, "text": "A cracked lantern lens etched with a wading heron." },
+        { "weight": 2, "text": "A brass whistle tuned to mimic a bittern's boom." },
+        { "weight": 1, "text": "A wax-sealed vial of peat-black ink that smells faintly of rain." },
+        { "weight": 1, "text": "A string of river-glass beads, each with a trapped bubble.", "coins": ["2d4 sp"] }
+      ]
+    }
+  }
+}

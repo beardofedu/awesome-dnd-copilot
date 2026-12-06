@@ -1,0 +1,305 @@
+{
+  "rules_version": "2024",
+  "inputs_used": {
+    "party": [
+      {
+        "id": "sample-reed-scout",
+        "level": 2
+      },
+      {
+        "id": "sample-lamp-cleric",
+        "level": 2
+      },
+      {
+        "id": "sample-ferry-duelist",
+        "level": 3
+      }
+    ],
+    "difficulty_order": [
+      "light",
+      "steady",
+      "stiff"
+    ],
+    "roster_ids": [
+      "gutterreed-smuggler",
+      "lantern-moth-cluster",
+      "peat-hound",
+      "sluice-warden"
+    ],
+    "limits": {
+      "max_creatures": 4,
+      "max_results_per_band": 3
+    },
+    "multipliers_applied": false,
+    "multipliers": null
+  },
+  "party_budget": [
+    {
+      "label": "light",
+      "per_character": [
+        {
+          "id": "sample-reed-scout",
+          "level": 2,
+          "xp": 60
+        },
+        {
+          "id": "sample-lamp-cleric",
+          "level": 2,
+          "xp": 60
+        },
+        {
+          "id": "sample-ferry-duelist",
+          "level": 3,
+          "xp": 90
+        }
+      ],
+      "total": 210
+    },
+    {
+      "label": "steady",
+      "per_character": [
+        {
+          "id": "sample-reed-scout",
+          "level": 2,
+          "xp": 110
+        },
+        {
+          "id": "sample-lamp-cleric",
+          "level": 2,
+          "xp": 110
+        },
+        {
+          "id": "sample-ferry-duelist",
+          "level": 3,
+          "xp": 165
+        }
+      ],
+      "total": 385
+    },
+    {
+      "label": "stiff",
+      "per_character": [
+        {
+          "id": "sample-reed-scout",
+          "level": 2,
+          "xp": 160
+        },
+        {
+          "id": "sample-lamp-cleric",
+          "level": 2,
+          "xp": 160
+        },
+        {
+          "id": "sample-ferry-duelist",
+          "level": 3,
+          "xp": 240
+        }
+      ],
+      "total": 560
+    }
+  ],
+  "difficulty_bands": [
+    {
+      "label": "light",
+      "band": {
+        "compared_xp_above": null,
+        "compared_xp_at_most": 210
+      },
+      "total_matches": 40,
+      "shown": 3,
+      "truncated": true,
+      "combinations": [
+        {
+          "creatures": [
+            {
+              "id": "lantern-moth-cluster",
+              "name": "Lantern-Moth Cluster",
+              "count": 1,
+              "xp_each": 40
+            },
+            {
+              "id": "peat-hound",
+              "name": "Peat Hound",
+              "count": 1,
+              "xp_each": 60
+            },
+            {
+              "id": "sluice-warden",
+              "name": "Sluice Warden",
+              "count": 1,
+              "xp_each": 110
+            }
+          ],
+          "creature_count": 3,
+          "raw_xp": 210,
+          "multiplier": null,
+          "compared_xp": 210,
+          "budget_used_fraction": 1
+        },
+        {
+          "creatures": [
+            {
+              "id": "gutterreed-smuggler",
+              "name": "Gutterreed Smuggler",
+              "count": 2,
+              "xp_each": 25
+            },
+            {
+              "id": "lantern-moth-cluster",
+              "name": "Lantern-Moth Cluster",
+              "count": 1,
+              "xp_each": 40
+            },
+            {
+              "id": "sluice-warden",
+              "name": "Sluice Warden",
+              "count": 1,
+              "xp_each": 110
+            }
+          ],
+          "creature_count": 4,
+          "raw_xp": 200,
+          "multiplier": null,
+          "compared_xp": 200,
+          "budget_used_fraction": 0.9524
+        },
+        {
+          "creatures": [
+            {
+              "id": "lantern-moth-cluster",
+              "name": "Lantern-Moth Cluster",
+              "count": 2,
+              "xp_each": 40
+            },
+            {
+              "id": "peat-hound",
+              "name": "Peat Hound",
+              "count": 2,
+              "xp_each": 60
+            }
+          ],
+          "creature_count": 4,
+          "raw_xp": 200,
+          "multiplier": null,
+          "compared_xp": 200,
+          "budget_used_fraction": 0.9524
+        }
+      ]
+    },
+    {
+      "label": "steady",
+      "band": {
+        "compared_xp_above": 210,
+        "compared_xp_at_most": 385
+      },
+      "total_matches": 8,
+      "shown": 3,
+      "truncated": true,
+      "combinations": [
+        {
+          "creatures": [
+            {
+              "id": "lantern-moth-cluster",
+              "name": "Lantern-Moth Cluster",
+              "count": 1,
+              "xp_each": 40
+            },
+            {
+              "id": "peat-hound",
+              "name": "Peat Hound",
+              "count": 2,
+              "xp_each": 60
+            },
+            {
+              "id": "sluice-warden",
+              "name": "Sluice Warden",
+              "count": 1,
+              "xp_each": 110
+            }
+          ],
+          "creature_count": 4,
+          "raw_xp": 270,
+          "multiplier": null,
+          "compared_xp": 270,
+          "budget_used_fraction": 0.7013
+        },
+        {
+          "creatures": [
+            {
+              "id": "gutterreed-smuggler",
+              "name": "Gutterreed Smuggler",
+              "count": 1,
+              "xp_each": 25
+            },
+            {
+              "id": "peat-hound",
+              "name": "Peat Hound",
+              "count": 2,
+              "xp_each": 60
+            },
+            {
+              "id": "sluice-warden",
+              "name": "Sluice Warden",
+              "count": 1,
+              "xp_each": 110
+            }
+          ],
+          "creature_count": 4,
+          "raw_xp": 255,
+          "multiplier": null,
+          "compared_xp": 255,
+          "budget_used_fraction": 0.6623
+        },
+        {
+          "creatures": [
+            {
+              "id": "lantern-moth-cluster",
+              "name": "Lantern-Moth Cluster",
+              "count": 2,
+              "xp_each": 40
+            },
+            {
+              "id": "peat-hound",
+              "name": "Peat Hound",
+              "count": 1,
+              "xp_each": 60
+            },
+            {
+              "id": "sluice-warden",
+              "name": "Sluice Warden",
+              "count": 1,
+              "xp_each": 110
+            }
+          ],
+          "creature_count": 4,
+          "raw_xp": 250,
+          "multiplier": null,
+          "compared_xp": 250,
+          "budget_used_fraction": 0.6494
+        }
+      ]
+    },
+    {
+      "label": "stiff",
+      "band": {
+        "compared_xp_above": 385,
+        "compared_xp_at_most": 560
+      },
+      "total_matches": 0,
+      "shown": 0,
+      "truncated": false,
+      "combinations": []
+    }
+  ],
+  "combinations_examined": 48,
+  "combinations_above_highest_budget": 0,
+  "unsupported_input_fields": [],
+  "notes": [
+    "Arithmetic only: this report never declares an encounter fair, safe, or balanced.",
+    "All budgets, creature XP, and multipliers come from the supplied input; no published tables are bundled or inferred.",
+    "rules_version is recorded for context only and is not used to load tables.",
+    "Each combination is placed in the lowest band whose budget it does not exceed (above the previous band's budget).",
+    "Combinations are sorted by compared XP (highest first), then fewer creatures, then creature IDs.",
+    "Terrain, action economy, creature abilities, and party resources are not modeled."
+  ]
+}
