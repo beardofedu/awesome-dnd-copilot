@@ -92,13 +92,16 @@ tracked, it is listed under "Already tracked" in the new report instead of
 being filed again. When you fix a finding, close its issue so a future
 regression can be filed again.
 
-## Try it on the sample campaign
+## Demo: the first-campaign walkthrough
 
-[`sample-campaign/`](sample-campaign/README.md) is a short fictional campaign
-with seeded flaws. [`example-report.md`](example-report.md) shows the parent
-issue and the ten sub-issues the playtester produces for it. To try the
-workflow, copy the sample into a private test repository, then run it with
-`campaign_path` set to that folder. Keep `staged: true` for the trial.
+[`example-report.md`](example-report.md) is a demo run on
+[`examples/first-campaign`](../../../examples/first-campaign/README.md). That
+folder holds the library's fictional walkthrough and a short, deliberately
+flawed draft campaign. The report shows the parent issue and the ten
+sub-issues the playtester drafted, with evidence that cites the campaign's
+files at a pinned commit. To try the workflow yourself, copy that folder into
+a private test repository and run it with `campaign_path` set to the copied
+folder. Keep `staged: true` for the trial.
 
 ## Contents
 
@@ -107,12 +110,7 @@ workflow, copy the sample into a private test repository, then run it with
 | `campaign-playtester.prompt.md` | Chat prompt: review first, file issues only after DM approval |
 | `review-contract.md` | Shared rules: bounds, personas, categories, labels, dedupe, and issue templates |
 | `campaign-playtest.workflow.md` | GitHub Agentic Workflow that files the report and sub-issues through safe outputs |
-| `example-report.md` | Rendered parent issue and sub-issues for the sample campaign |
-| `sample-campaign/README.md` | Overview of the fictional sample campaign |
-| `sample-campaign/campaign-overview.md` | Sample: premise, table expectations, arcs, and timeline |
-| `sample-campaign/arc-1-the-drowned-lights.md` | Sample: opening arc |
-| `sample-campaign/arc-2-the-reed-court.md` | Sample: middle arc |
-| `sample-campaign/finale-the-last-lantern.md` | Sample: finale |
+| `example-report.md` | Demo run on `examples/first-campaign`: the parent issue and sub-issue drafts |
 
 ## Rules and evidence
 

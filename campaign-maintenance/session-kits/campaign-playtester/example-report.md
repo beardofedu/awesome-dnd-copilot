@@ -1,23 +1,40 @@
-# Example report: The Lanterns of Brackenmere
+# Demo report: The Lanterns of Brackenmere
 
-This is what the Campaign Playtester produces for the fictional
-[sample campaign](sample-campaign/README.md). It shows one parent issue followed
-by its ten sub-issues, rendered from the templates in
-[`review-contract.md`](review-contract.md). Issue numbers (#100–#110) are
-illustrative. The review used `supplied-text`, so there is no commit SHA.
+This is the output of a demo run of the Campaign Playtester on
+[`examples/first-campaign`](../../../examples/first-campaign/README.md), the
+library's fictional first-campaign walkthrough. That folder includes a short,
+deliberately flawed draft of the campaign in
+[`campaign/`](../../../examples/first-campaign/campaign/README.md).
+
+How the demo was run:
+
+- **Inputs:** `campaign_path: examples/first-campaign`, `rules_version: 5e 2024`,
+  `personas: all`, at commit `536d67685631c3968d578931712d2ea6ed93686e`.
+- **Scope:** the workflow's deterministic scope step accepted 6 Markdown files
+  totaling 9,383 characters, well under the 60-file / 400,000-character cap.
+- **Review:** the review ran through the chat prompt
+  (`campaign-playtester.prompt.md` with `review-contract.md`).
+- **Dedupe:** a search of this repository's open `playtest` issues found no
+  matching fingerprints.
+- **Filing:** the run stopped at the Phase 1 drafts, because the DM did not
+  reply **file issues**. Nothing was filed in this public library repository.
+
+The drafts below show the parent issue and its ten sub-issues, rendered from
+the templates in [`review-contract.md`](review-contract.md). Issue numbers
+(#100–#110) are placeholders for the numbers GitHub assigns at filing.
 
 ---
 
 ## Parent issue
 
-**Title:** `[playtest] The Lanterns of Brackenmere @ supplied text`
+**Title:** `[playtest] The Lanterns of Brackenmere @ 536d676`
 **Labels:** `playtest`, `playtest:report`
 
 ```markdown
-<!-- playtest-report: sample-campaign@supplied-text -->
+<!-- playtest-report: examples/first-campaign@536d67685631c3968d578931712d2ea6ed93686e -->
 ## Campaign playtest report
 
-**Campaign:** `sample-campaign` at `supplied-text`
+**Campaign:** `examples/first-campaign` at `536d67685631c3968d578931712d2ea6ed93686e`
 **Rules version:** 5e 2024 (stated in campaign-overview.md:12)
 **Personas run:** optimizer, chaos, cautious, wanderer, unlucky
 **Verdict:** Review complete
@@ -93,10 +110,12 @@ None.
 
 ### Files reviewed
 
-- `sample-campaign/campaign-overview.md`
-- `sample-campaign/arc-1-the-drowned-lights.md`
-- `sample-campaign/arc-2-the-reed-court.md`
-- `sample-campaign/finale-the-last-lantern.md`
+- `examples/first-campaign/README.md` (4,518 characters): setup walkthrough, no playable content
+- `examples/first-campaign/campaign/README.md` (753 characters): file index, no playable content
+- `examples/first-campaign/campaign/arc-1-the-drowned-lights.md` (1,278 characters)
+- `examples/first-campaign/campaign/arc-2-the-reed-court.md` (897 characters)
+- `examples/first-campaign/campaign/campaign-overview.md` (1,271 characters)
+- `examples/first-campaign/campaign/finale-the-last-lantern.md` (666 characters)
 
 ### Limitations
 
@@ -121,10 +140,10 @@ Each sub-issue is linked to #100 as a GitHub sub-issue.
 
 ### Evidence
 
-- `sample-campaign/arc-1-the-drowned-lights.md:5-7` — "Reeve Harrow Venn meets the party at the causeway gate… The adventure assumes the party accepts"
-- `sample-campaign/arc-1-the-drowned-lights.md:18-20` — "gives them a reed token… She will not speak to anyone who arrived with the reeve."
-- `sample-campaign/arc-2-the-reed-court.md:6-8` — "Only a visitor holding Sister Maud's reed token may enter… no other way in."
-- `sample-campaign/finale-the-last-lantern.md:15-17` — "requires the rite Sister Maud teaches in Arc 1… There is no other method."
+- `examples/first-campaign/campaign/arc-1-the-drowned-lights.md:5-7` — "Reeve Harrow Venn meets the party at the causeway gate… The adventure assumes the party accepts"
+- `examples/first-campaign/campaign/arc-1-the-drowned-lights.md:18-20` — "gives them a reed token… She will not speak to anyone who arrived with the reeve."
+- `examples/first-campaign/campaign/arc-2-the-reed-court.md:6-8` — "Only a visitor holding Sister Maud's reed token may enter… no other way in."
+- `examples/first-campaign/campaign/finale-the-last-lantern.md:15-17` — "requires the rite Sister Maud teaches in Arc 1… There is no other method."
 
 ### Triggered by
 
@@ -166,8 +185,8 @@ hired party, the party cannot get the token (so Arc 2 is closed) or the rite
 
 ### Evidence
 
-- `sample-campaign/arc-2-the-reed-court.md:28-29` — "If the party refused the bargain or angered the Queen, the campaign cannot continue to the finale."
-- `sample-campaign/finale-the-last-lantern.md:5-6` — "Without the knights, the mill's fey wards cannot be crossed."
+- `examples/first-campaign/campaign/arc-2-the-reed-court.md:28-29` — "If the party refused the bargain or angered the Queen, the campaign cannot continue to the finale."
+- `examples/first-campaign/campaign/finale-the-last-lantern.md:5-6` — "Without the knights, the mill's fey wards cannot be crossed."
 
 ### Triggered by
 
@@ -208,8 +227,8 @@ None.
 
 ### Evidence
 
-- `sample-campaign/arc-1-the-drowned-lights.md:22` — "If the party threatens Maud, she flees into the fen and is not seen again."
-- `sample-campaign/finale-the-last-lantern.md:15-17` — "requires the rite Sister Maud teaches in Arc 1… There is no other method."
+- `examples/first-campaign/campaign/arc-1-the-drowned-lights.md:22` — "If the party threatens Maud, she flees into the fen and is not seen again."
+- `examples/first-campaign/campaign/finale-the-last-lantern.md:15-17` — "requires the rite Sister Maud teaches in Arc 1… There is no other method."
 
 ### Triggered by
 
@@ -249,7 +268,7 @@ rites" but never says she teaches the rite (arc-1:18).
 
 ### Evidence
 
-- `sample-campaign/arc-1-the-drowned-lights.md:12-14` — "DC 18 Intelligence (Investigation) check… The sigil is the only clue that points to the Reed Court."
+- `examples/first-campaign/campaign/arc-1-the-drowned-lights.md:12-14` — "DC 18 Intelligence (Investigation) check… The sigil is the only clue that points to the Reed Court."
 
 ### Triggered by
 
@@ -289,10 +308,10 @@ None.
 
 ### Evidence
 
-- `sample-campaign/campaign-overview.md:15` — "milestone, one level at the end of each arc."
-- `sample-campaign/campaign-overview.md:20-22` — "(levels 1–2)… (levels 2–3)… (level 5)"
-- `sample-campaign/arc-2-the-reed-court.md:28` — "The party reaches level 3."
-- `sample-campaign/finale-the-last-lantern.md:5` — "arrives at the old mill at level 5"
+- `examples/first-campaign/campaign/campaign-overview.md:15` — "milestone, one level at the end of each arc."
+- `examples/first-campaign/campaign/campaign-overview.md:20-22` — "(levels 1–2)… (levels 2–3)… (level 5)"
+- `examples/first-campaign/campaign/arc-2-the-reed-court.md:28` — "The party reaches level 3."
+- `examples/first-campaign/campaign/finale-the-last-lantern.md:5` — "arrives at the old mill at level 5"
 
 ### Triggered by
 
@@ -332,8 +351,8 @@ None.
 
 ### Evidence
 
-- `sample-campaign/campaign-overview.md:26-27` — "The Feast of Reeds falls one month after the first lantern drowns."
-- `sample-campaign/arc-2-the-reed-court.md:5-6` — "Three days after the first lantern drowned, the Feast of Reeds begins"
+- `examples/first-campaign/campaign/campaign-overview.md:26-27` — "The Feast of Reeds falls one month after the first lantern drowns."
+- `examples/first-campaign/campaign/arc-2-the-reed-court.md:5-6` — "Three days after the first lantern drowned, the Feast of Reeds begins"
 
 ### Triggered by
 
@@ -373,7 +392,7 @@ None.
 
 ### Evidence
 
-- `sample-campaign/arc-1-the-drowned-lights.md:5-7` — "offers 10 gp each… The adventure assumes the party accepts; there is no other reason for them to be in Brackenmere."
+- `examples/first-campaign/campaign/arc-1-the-drowned-lights.md:5-7` — "offers 10 gp each… The adventure assumes the party accepts; there is no other reason for them to be in Brackenmere."
 
 ### Triggered by
 
@@ -412,8 +431,8 @@ None.
 
 ### Evidence
 
-- `sample-campaign/campaign-overview.md:32` — "Harrow Venn, reeve of Brackenmere; secretly the Lamplighter."
-- `sample-campaign/arc-2-the-reed-court.md:23` — "The Reed Queen names Harl Venn as the Lamplighter."
+- `examples/first-campaign/campaign/campaign-overview.md:32` — "Harrow Venn, reeve of Brackenmere; secretly the Lamplighter."
+- `examples/first-campaign/campaign/arc-2-the-reed-court.md:23` — "The Reed Queen names Harl Venn as the Lamplighter."
 
 ### Triggered by
 
@@ -451,8 +470,8 @@ think "Harl" is a relative or a different person, which blurs the reveal.
 
 ### Evidence
 
-- `sample-campaign/arc-1-the-drowned-lights.md:27-28` — "Mind the drowned bell. When it rings, the last lantern is already lost."
-- `sample-campaign/campaign-overview.md:34` — "Old Tamsin, ferrywoman who hears the drowned bell under the water."
+- `examples/first-campaign/campaign/arc-1-the-drowned-lights.md:27-28` — "Mind the drowned bell. When it rings, the last lantern is already lost."
+- `examples/first-campaign/campaign/campaign-overview.md:34` — "Old Tamsin, ferrywoman who hears the drowned bell under the water."
 
 ### Triggered by
 
@@ -491,8 +510,8 @@ None.
 
 ### Evidence
 
-- `sample-campaign/finale-the-last-lantern.md:10-11` — "He offers the party a share of the fen's tithe if they let the lantern drown."
-- `sample-campaign/finale-the-last-lantern.md:21-22` — "If the lantern is relit…" (the only outcome defined)
+- `examples/first-campaign/campaign/finale-the-last-lantern.md:10-11` — "He offers the party a share of the fen's tithe if they let the lantern drown."
+- `examples/first-campaign/campaign/finale-the-last-lantern.md:21-22` — "If the lantern is relit…" (the only outcome defined)
 
 ### Triggered by
 
