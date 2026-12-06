@@ -101,7 +101,9 @@ flawed draft campaign. The report shows the parent issue and the ten
 sub-issues the playtester drafted, with evidence that cites the campaign's
 files at a pinned commit. Images of every draft issue are in
 [`examples/first-campaign/campaign/playtest-issues/`](../../../examples/first-campaign/campaign/README.md#playtest-issue-images)
-and on the library's catalog site. To try the workflow yourself, copy that folder into
+and on the library's catalog site. The same issues are filed in
+[awesome-dnd-campaign-playtest-example](https://github.com/beardofedu/awesome-dnd-campaign-playtest-example/issues), starting with the
+[parent report](https://github.com/beardofedu/awesome-dnd-campaign-playtest-example/issues/1). To try the workflow yourself, copy that folder into
 a private test repository and run it with `campaign_path` set to the copied
 folder. Keep `staged: true` for the trial.
 

@@ -74,7 +74,8 @@ draft of the campaign in [`campaign/`](campaign/README.md). The
 [demo report](../../campaign-maintenance/session-kits/campaign-playtester/example-report.md)
 is the result of running the playtester on `examples/first-campaign`. It shows
 the parent issue and the ten sub-issues it drafted, each with two or three
-potential solutions. The DM decides which findings to file and which fixes,
+potential solutions. You can browse them as filed issues in
+[awesome-dnd-campaign-playtest-example](https://github.com/beardofedu/awesome-dnd-campaign-playtest-example/issues/1). The DM decides which findings to file and which fixes,
 if any, become canon.
 
 Run it only in the private DM workspace. Findings contain spoilers, and issues

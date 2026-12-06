@@ -18,13 +18,17 @@ How the demo was run:
   matching fingerprints.
 - **Filing:** the run stopped at the Phase 1 drafts, because the DM did not
   reply **file issues**. Nothing was filed in this public library repository.
+  The same drafts were later filed, unchanged except for issue numbers, in
+  [awesome-dnd-campaign-playtest-example](https://github.com/beardofedu/awesome-dnd-campaign-playtest-example): parent report
+  [#1](https://github.com/beardofedu/awesome-dnd-campaign-playtest-example/issues/1) with sub-issues #2–#11.
 
 Images of each draft, rendered as they would appear on GitHub, are in
 [`examples/first-campaign/campaign/playtest-issues/`](../../../examples/first-campaign/campaign/README.md#playtest-issue-images).
 
 The drafts below show the parent issue and its ten sub-issues, rendered from
 the templates in [`review-contract.md`](review-contract.md). Issue numbers
-(#100–#110) are placeholders for the numbers GitHub assigns at filing.
+(#100–#110) are placeholders for the numbers GitHub assigns at filing. In the
+example repository, #100 is #1 and #101–#110 are #2–#11.
 
 ---
 

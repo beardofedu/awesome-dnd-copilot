@@ -50,6 +50,7 @@ EXTRAS = [
 REPO_URL = "https://github.com/beardofedu/awesome-dnd-copilot"
 DEMO_REPORT = "campaign-maintenance/session-kits/campaign-playtester/example-report.md"
 DEMO_IMAGES = "examples/first-campaign/campaign/playtest-issues"
+DEMO_ISSUES_URL = "https://github.com/beardofedu/awesome-dnd-campaign-playtest-example/issues/1"
 
 
 def plain(text):
@@ -152,7 +153,8 @@ def render_demo():
         'Campaign Playtester</a> ran on the fictional <a href="' + blob
         + 'examples/first-campaign/README.md">first-campaign walkthrough</a>. It drafted one '
         f'parent report and {len(findings)} sub-issues, each with evidence and potential '
-        'solutions. These images show the drafts; nothing was filed. Read the full '
+        'solutions. The images below show the drafts. The same issues are filed in the '
+        f'<a href="{DEMO_ISSUES_URL}">example repository</a>. Read the full '
         f'<a href="{blob}{DEMO_REPORT}">demo report</a>.</p>\n'
         '  <div class="demo-grid">\n'
         f'    <figure><a href="{blob}{parent_path}"><img src="{blob}{parent_path}?raw=true" '

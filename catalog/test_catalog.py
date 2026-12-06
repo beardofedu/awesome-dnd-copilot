@@ -47,6 +47,8 @@ class CatalogTests(unittest.TestCase):
                 link = attrs[attribute]
                 if link.startswith("#"):
                     self.assertIn(link[1:], ids)
+                elif link == build.DEMO_ISSUES_URL:
+                    continue
                 elif link.startswith("https:"):
                     url = urlparse(link)
                     self.assertEqual(url.netloc, "github.com")
