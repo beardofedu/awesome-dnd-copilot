@@ -100,6 +100,8 @@ def resources():
                 features.append("No Copilot required")
             if list(kit.glob("*workflow*.yml*")):
                 setups.append("Optional Actions workflow")
+            if list(kit.glob("*.workflow.md")):
+                setups.append("Optional agentic workflow")
             if (kit / "submission-form.yml").is_file():
                 setups.append("Issue form")
             entries.append(resource(relative, [phase],

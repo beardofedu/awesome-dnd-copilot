@@ -98,6 +98,9 @@ class CatalogTests(unittest.TestCase):
         adventure = entries["campaign-creation/session-kits/adventure-playtester/README.md"]
         self.assertEqual(adventure["feature"], ["Chat prompts"])
         self.assertEqual(adventure["audience"], ["DM"])
+        playtester = entries["campaign-maintenance/session-kits/campaign-playtester/README.md"]
+        self.assertIn("Optional agentic workflow", playtester["setup"])
+        self.assertNotIn("Optional Actions workflow", playtester["setup"])
 
     def test_source_extraction_handles_markdown_and_escapes_html(self):
         with tempfile.TemporaryDirectory() as directory:

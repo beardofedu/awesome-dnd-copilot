@@ -10,6 +10,11 @@ instructions and the maintainer checklist.
 
 - A changelog and guide for pinning library snapshots and preparing tagged
   releases.
+- A Campaign Playtester agent and kit that runs player-persona playthroughs of
+  a whole campaign and files a parent issue with one sub-issue per finding,
+  each with potential solutions. It works as a chat prompt, a custom agent,
+  or an optional GitHub Agentic Workflow, and includes a fictional sample
+  campaign and example report.
 
 ## Unversioned baseline
 
