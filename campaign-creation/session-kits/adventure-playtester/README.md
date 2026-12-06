@@ -1,4 +1,4 @@
-# Adventure Playtester
+# Adventure Playtester kit
 
 A DM-only, read-only review kit for stress-testing one adventure revision before
 play. It looks for brittle clue paths, fragile NPC dependencies, inaccessible

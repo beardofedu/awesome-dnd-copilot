@@ -10,7 +10,7 @@ README rather than assuming a shared activation process.
 | Kit | Purpose | Audience and setup |
 |---|---|---|
 | [Session Zero](campaign-creation/session-kits/session-zero/) | Draft an agreed campaign brief and proposed instructions | Shared, sanitized intake; manual prompt, optional automation |
-| [Adventure Playtester](campaign-creation/session-kits/adventure-playtester/) | Review adventure resilience and meaningful player choices | DM-only material; manual review prompt, no automation recipe |
+| [Adventure Playtester kit](campaign-creation/session-kits/adventure-playtester/) | Review adventure resilience and meaningful player choices | DM-only material; manual review prompt, no automation recipe |
 | [Campaign Health](campaign-maintenance/session-kits/campaign-health/) | Detect stale prep, notes, and operational gaps | DM; local Python check, optional workflow |
 | [Canon Consistency](campaign-maintenance/session-kits/canon-consistency/) | Validate a fact manifest and review contradictions | DM; local Python check and review prompt, optional workflow |
 | [Character Arc Weaver](campaign-maintenance/session-kits/character-arc-weaver/) | Propose hooks from player-approved character goals | DM; manual prompt, optional automation |
