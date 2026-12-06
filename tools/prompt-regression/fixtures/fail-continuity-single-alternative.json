@@ -1,0 +1,12 @@
+{
+  "id": "fail-continuity-single-alternative",
+  "expected": "fail",
+  "expectedError": "output.conflicts[0].alternatives must contain at least two alternatives",
+  "synthetic": true,
+  "base": "accepted-continuity-dashboard.json",
+  "set": {
+    "conflicts[0].alternatives": [
+      { "text": "The well is poisoned.", "refs": [{ "sourceId": "notes-a", "locator": "Rumors" }] }
+    ]
+  }
+}

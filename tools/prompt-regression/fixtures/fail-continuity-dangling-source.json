@@ -1,0 +1,8 @@
+{
+  "id": "fail-continuity-dangling-source",
+  "expected": "fail",
+  "expectedError": "output.facts[0].refs[0].sourceId 'notes-missing' is not a source in this state",
+  "synthetic": true,
+  "base": "accepted-continuity-dashboard.json",
+  "set": { "facts[0].refs[0].sourceId": "notes-missing" }
+}

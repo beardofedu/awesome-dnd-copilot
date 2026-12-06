@@ -1,0 +1,8 @@
+{
+  "id": "fail-dm-review-reply-boundary",
+  "expected": "fail",
+  "expectedError": "output.dmReview.playerFacingReplyDraft must not contain DM-only content",
+  "synthetic": true,
+  "base": "accepted-dm-review.json",
+  "set": { "dmReview.playerFacingReplyDraft": "The ferryman is SYNTHETIC_DM_ONLY_SENTINEL." }
+}

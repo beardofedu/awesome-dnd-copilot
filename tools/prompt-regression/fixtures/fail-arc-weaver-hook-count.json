@@ -1,0 +1,28 @@
+{
+  "id": "fail-arc-weaver-hook-count",
+  "expected": "fail",
+  "expectedError": "must offer two or three hooks per goal; 'Rowan' has 1",
+  "synthetic": true,
+  "base": "accepted-character-arc-weaver.json",
+  "set": {
+    "hooks": [
+      {
+        "id": "hook-rowan-runes-1",
+        "character": "Rowan",
+        "goalSource": "https://example.invalid/issues/7#issuecomment-201",
+        "questIds": [
+          "quest-bridge"
+        ],
+        "proposal": "A loose stone could reveal more carvings; a proposal, not lore.",
+        "playerChoice": "Rowan may study them, ask a companion, or move on.",
+        "possiblePayoff": "A clearer rubbing to compare later; no answer is promised.",
+        "longTermArc": "Later approved quests could revisit the carvings if Rowan wants.",
+        "spotlight": "Brief and skippable; others can help.",
+        "sourceRefs": [
+          "https://example.invalid/issues/7#issuecomment-201",
+          "https://example.invalid/issues/7#issue-7"
+        ]
+      }
+    ]
+  }
+}

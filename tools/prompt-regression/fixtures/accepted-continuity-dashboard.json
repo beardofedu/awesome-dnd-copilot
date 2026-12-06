@@ -1,0 +1,57 @@
+{
+  "id": "accepted-continuity-dashboard",
+  "expected": "pass",
+  "synthetic": true,
+  "output": {
+    "schemaVersion": 1,
+    "kit": "continuity-dashboard",
+    "audience": "dm",
+    "reviewStatus": "draft",
+    "campaign": { "id": "fixture-campaign", "name": "Fixture campaign" },
+    "snapshot": {
+      "id": "fixture-review",
+      "commit": "abcdefabcdefabcdefabcdefabcdefabcdefabcd",
+      "issueNumber": 3,
+      "issueUrl": "https://example.invalid/issues/3",
+      "requestBody": "## Campaign\nID: fixture-campaign\nName: Fixture campaign\nSnapshot: fixture-review\nCommit: abcdefabcdefabcdefabcdefabcdefabcdefabcd\n\n## Approved sources\n- ID: notes-a | Path: notes/a.md | Date: 2026-02-01\n- ID: notes-b | Path: notes/b.md | Date: unknown\n\n## Review focus\n",
+      "capturedAt": "2026-02-10T09:00:00Z"
+    },
+    "updatedAt": "2026-02-10T09:00:00Z",
+    "sources": [
+      { "id": "notes-a", "path": "notes/a.md", "commit": "abcdefabcdefabcdefabcdefabcdefabcdefabcd", "date": "2026-02-01" },
+      { "id": "notes-b", "path": "notes/b.md", "commit": "abcdefabcdefabcdefabcdefabcdefabcdefabcd", "date": null }
+    ],
+    "threads": [
+      { "id": "thread-well", "title": "Clear the well", "status": "open", "detail": "Not yet attempted.", "refs": [{ "sourceId": "notes-a", "locator": "Threads" }] }
+    ],
+    "npcs": [
+      { "id": "npc-oda", "name": "Oda the miller", "status": null, "detail": "Current status not recorded.", "refs": [{ "sourceId": "notes-a", "locator": "People" }] }
+    ],
+    "promises": [
+      { "id": "promise-oda", "text": "The party promised Oda a new millstone.", "status": "open", "refs": [{ "sourceId": "notes-a", "locator": "Promises" }] }
+    ],
+    "decisions": [
+      { "id": "decision-road", "text": "Pick the road east.", "status": "unresolved", "refs": [{ "sourceId": "notes-b", "locator": "Questions" }] }
+    ],
+    "timeline": [
+      { "id": "timeline-well", "text": "The well ran dry.", "inGameDate": null, "sourceDate": "2026-02-01", "refs": [{ "sourceId": "notes-a", "locator": "Events" }] }
+    ],
+    "facts": [
+      { "id": "fact-well", "text": "The well is behind the mill.", "refs": [{ "sourceId": "notes-a", "locator": "Places" }] }
+    ],
+    "proposals": [
+      { "id": "proposal-dowser", "text": "A dowser could visit.", "refs": [{ "sourceId": "notes-b", "locator": "Ideas" }] }
+    ],
+    "conflicts": [
+      {
+        "id": "conflict-well",
+        "topic": "Whether the well is poisoned",
+        "alternatives": [
+          { "text": "The well is poisoned.", "refs": [{ "sourceId": "notes-a", "locator": "Rumors" }] },
+          { "text": "The well is merely dry.", "refs": [{ "sourceId": "notes-b", "locator": "Rumors" }] }
+        ],
+        "resolution": null
+      }
+    ]
+  }
+}
