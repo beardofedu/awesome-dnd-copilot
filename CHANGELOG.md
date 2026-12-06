@@ -19,6 +19,40 @@ instructions and the maintainer checklist.
   `examples/first-campaign/campaign/playtest-issues/` and linked from a demo
   section on the catalog site. The demo issues are filed in the
   `beardofedu/awesome-dnd-campaign-playtest-example` repository.
+- Prompt files: one-shot outline, quick NPC, session recap, quick loot,
+  tavern or shop, and scene description. Install them to `.github/prompts/`.
+- Agent Skills, installed to `.github/skills/`:
+  - `srd-lookup` looks up SRD 5.1 (2014) or SRD 5.2 (2024) text through the
+    Open5e API, with CC BY 4.0 attribution.
+  - `encounter-budget` and `treasure-generator` work from your own budget and
+    treasure tables. No published tables are bundled.
+  - `encounter-stress-test`, `canon-check`, `campaign-health-check`, and
+    `player-safe-export-check` run existing kit scripts.
+- Player-facing Character Builder and Level-up Advisor agents.
+- Handoff buttons between related agents in VS Code's Local agent harness.
+- An agent lint (`tools/agent-lint/`) that runs in CI and checks agent front
+  matter, tool names, handoff targets, prompt files, and skills.
+- Prompt-regression contracts for the Character Arc Weaver, Continuity
+  Dashboard, and Player Submissions DM-review samples.
+- Installer `--prompt` and `--skill` options. The catalog lists prompt files
+  and skills.
+
+### Changed
+
+- Every agent now has a `name` and an explicit tool list. Agents that used a
+  bare `github` tool, which Copilot ignored, now name specific GitHub MCP
+  tools. Agents that had `tools: []` but were told to read files can now read
+  them. Session Zero keeps no tools on purpose.
+- Campaign Playtester sets `disable-model-invocation: true`, so Copilot runs it
+  only when you select it.
+- Nine older agents gained guidance on citing campaign files, labeling drafts
+  as proposed, not editing canon, and keeping DM secrets out of player-facing
+  output.
+- Instruction profiles and agents read a **Ruleset and edition** line (D&D 5e
+  2014 or 2024) from `campaign.md` and ask when it's missing.
+
+**Migration:** if you copied agents earlier, recopy them to pick up the tool
+fixes. Fill in the **Ruleset and edition** line in your `campaign.md`.
 
 ## Unversioned baseline
 

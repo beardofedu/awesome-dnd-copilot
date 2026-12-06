@@ -21,6 +21,18 @@ jobs:
       - name: Check fixtures and current source examples
         run: python3 tools/prompt-regression/run.py
 
+  agent-lint:
+    name: Lint agents, prompt files, and skills
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run lint unit tests
+        run: python3 -m unittest discover -s tools/agent-lint -p 'test_*.py' -v
+      - name: Lint repository customization files
+        run: python3 tools/agent-lint/check_agents.py
+
   resource-tests:
     name: Tests / ${{ matrix.suite }}
     runs-on: ubuntu-latest
@@ -42,6 +54,12 @@ jobs:
             directory: campaign-maintenance/session-kits/player-safe-release
           - suite: encounter-stress-tester
             directory: running-campaign/session-kits/encounter-stress-tester/tests
+          - suite: encounter-budget-skill
+            directory: running-campaign/skills/encounter-budget/tests
+          - suite: treasure-generator-skill
+            directory: running-campaign/skills/treasure-generator/tests
+          - suite: srd-lookup-skill
+            directory: running-campaign/skills/srd-lookup/tests
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
