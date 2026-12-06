@@ -81,7 +81,7 @@ the App, not registered just by copying files. See the
 the DM-secret/player-data boundary.
 
 The [complete kit catalog](./session-kits.md#complete-kit-catalog) also covers
-session zero, adventure playtesting, campaign health, canon checks, character
+session zero, adventure and whole-campaign playtesting, campaign health, canon checks, character
 arcs, continuity, faction clocks, player submissions, player-safe releases,
 and encounter stress testing. Each kit's own README is its setup authority;
 not every kit uses a Canvas or cloud automation.
@@ -136,7 +136,7 @@ cp campaign-creation/agents/world-builder.md /path/to/your-repo/.github/agents/
 | Phase | Agents |
 |---|---|
 | Campaign creation | [World Builder](./campaign-creation/agents/world-builder.md), [NPC Creator](./campaign-creation/agents/npc-creator.md), [Adventure Designer](./campaign-creation/agents/adventure-designer.md), [Adventure Playtester](./campaign-creation/agents/adventure-playtester.md), [Session Zero](./campaign-creation/agents/session-zero.md) |
-| Campaign maintenance | [Lore Keeper](./campaign-maintenance/agents/lore-keeper.md), [Session Notes](./campaign-maintenance/agents/session-notes.md), [Campaign Tracker](./campaign-maintenance/agents/campaign-tracker.md), [Notes Analysis](./campaign-maintenance/agents/notes-analysis.md), [Canon Consistency](./campaign-maintenance/agents/canon-consistency.md), [Character Arc Weaver](./campaign-maintenance/agents/character-arc-weaver.md) |
+| Campaign maintenance | [Lore Keeper](./campaign-maintenance/agents/lore-keeper.md), [Session Notes](./campaign-maintenance/agents/session-notes.md), [Campaign Tracker](./campaign-maintenance/agents/campaign-tracker.md), [Notes Analysis](./campaign-maintenance/agents/notes-analysis.md), [Canon Consistency](./campaign-maintenance/agents/canon-consistency.md), [Character Arc Weaver](./campaign-maintenance/agents/character-arc-weaver.md), [Campaign Playtester](./campaign-maintenance/agents/campaign-playtester.md) |
 | Running a campaign | [Dungeon Master](./running-campaign/agents/dungeon-master.md), [NPC Voice](./running-campaign/agents/npc-voice.md), [Encounter Improv](./running-campaign/agents/encounter-improv.md) |
 
 ### Session note import workflows
