@@ -20,8 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check generated catalog and source links
+      - name: Check generated catalog, vendored Primer CSS, and source links
         run: |
+          npm ci --prefix catalog --no-audit --no-fund
+          python3 catalog/vendor_primer.py --check
           python3 catalog/build.py --check
           python3 -m unittest discover -s catalog -p 'test_*.py' -v
       - name: Check search and filter behavior

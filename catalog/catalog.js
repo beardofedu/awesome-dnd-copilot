@@ -24,6 +24,7 @@ if (typeof document !== "undefined") {
   }));
   const count = document.querySelector("#result-count");
   const empty = document.querySelector("#empty");
+  const counter = document.querySelector("#results-heading .Counter");
 
   function update() {
     const filters = Object.fromEntries(selects.map((select) => [select.id, select.value]));
@@ -34,6 +35,7 @@ if (typeof document !== "undefined") {
       if (matches) visible += 1;
     }
     count.textContent = `${visible} of ${cards.length} resources`;
+    counter.textContent = visible;
     empty.hidden = visible !== 0;
   }
 

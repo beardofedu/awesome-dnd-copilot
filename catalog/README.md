@@ -13,18 +13,31 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 The catalog is a static, public-facing directory of this library, not the
-campaign player-site template. It has no dependencies, remote scripts, fonts,
-analytics, or network data requests. Opening or building it locally does not
-install resources or publish anything; only the Pages workflow on `main`
-deploys it. Resource links
-point to the repository's `main` branch on GitHub, so they also work when opening
-the catalog as a local file.
+campaign player-site template. It is styled with [Primer](https://primer.style/)
+from a vendored, trimmed stylesheet (`vendor/primer.css`), and has no remote
+scripts, fonts, stylesheets, analytics, or network data requests. Opening or
+building it locally does not install resources or publish anything; only the
+Pages workflow on `main` deploys it. Resource links point to the repository's
+`main` branch on GitHub, so they also work when opening the catalog as a local
+file.
 
 Search covers titles, source descriptions, tags, and paths. Search terms combine
 with AND; the four filters also combine with AND. Clear all filters restores the
 full list. All resources remain readable and linked with JavaScript disabled.
-Native labeled controls, a skip link, visible focus, a polite result count, and
-responsive layouts support keyboard and small-screen use.
+
+## Accessibility
+
+The catalog targets WCAG 2.2 AA:
+
+- Landmarks, a skip link, one `h1`, and headings that never skip a level.
+- Native, visibly labeled controls with 44px minimum targets and a visible
+  Primer focus ring.
+- A polite live region that announces the result count as filters change.
+- Primer's light and dark themes follow the system color scheme, and its
+  high-contrast themes apply automatically when the system requests more
+  contrast. Windows high-contrast (forced colors) keeps borders and focus.
+- Reduced-motion preferences, 320px reflow, 200% zoom, print, and
+  JavaScript-off use are supported; all resources stay listed and linked.
 
 ## Updating the catalog
 
@@ -33,13 +46,18 @@ From the repository root, using Python 3.9+:
 ```bash
 python3 catalog/build.py
 python3 catalog/build.py --check
+npm ci --prefix catalog && python3 catalog/vendor_primer.py --check
 python3 -m unittest discover -s catalog -p 'test_*.py' -v
 node --test catalog/catalog.test.cjs
 ```
 
 Commit regenerated `index.html` when sources change. `page.html`, `styles.css`,
-and `catalog.js` are the presentation sources. The generator discovers all three
-phase profiles, their custom agents, and root session-kit READMEs. Titles and
+and `catalog.js` are the presentation sources. After changing `styles.css` or
+the pinned Primer versions in `package.json`, run `npm ci --prefix catalog` and
+`python3 catalog/vendor_primer.py`, then commit `vendor/`. The script keeps only
+the Primer tokens the catalog uses and fails if any token is undefined.
+
+The generator discovers all three phase profiles, their custom agents, and root session-kit READMEs. Titles and
 introductions come from the current source Markdown (agent summaries use their
 front-matter descriptions); setup and feature tags follow shipped kit files.
 `AUDIENCES` in `build.py` records non-DM and split-audience kits.

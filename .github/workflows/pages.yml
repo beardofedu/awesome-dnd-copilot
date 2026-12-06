@@ -29,6 +29,7 @@ jobs:
           python3 catalog/build.py
           mkdir -p _site
           cp catalog/index.html catalog/styles.css catalog/catalog.js _site/
+          cp -R catalog/vendor _site/vendor
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

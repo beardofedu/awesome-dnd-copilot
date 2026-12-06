@@ -2,6 +2,7 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -70,6 +71,20 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(any(attrs.get("role") == "status" for _, attrs in page.tags))
         ids = [attrs["id"] for _, attrs in page.tags if "id" in attrs]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_document_structure_supports_assistive_technology(self):
+        page = Page(build.render())
+        tags = [tag for tag, _ in page.tags]
+        self.assertEqual(dict(page.tags[0][1]).get("lang"), "en")
+        self.assertEqual(tags.count("h1"), 1)
+        for landmark in ("header", "nav", "main", "footer"):
+            self.assertIn(landmark, tags)
+        levels = [int(tag[1]) for tag in tags if re.fullmatch(r"h[1-6]", tag)]
+        self.assertEqual(levels[0], 1)
+        self.assertTrue(all(b - a <= 1 for a, b in zip(levels, levels[1:])), levels)
+        stylesheets = [attrs["href"] for tag, attrs in page.tags
+                       if tag == "link" and attrs.get("rel") == "stylesheet"]
+        self.assertEqual(stylesheets, ["vendor/primer.css", "styles.css"])
 
     def test_player_boundaries_and_optional_setup_tags(self):
         entries = {entry["path"]: entry for entry in build.resources()}

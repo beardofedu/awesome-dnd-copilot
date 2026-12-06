@@ -117,8 +117,9 @@ def render():
         values = sorted({value for entry in entries for value in entry[key]})
         options = "".join(f'<option>{html.escape(value)}</option>' for value in values)
         controls.append(
-            f'<label for="{key}">{label}<select id="{key}" name="{key}">'
-            f'<option value="">All</option>{options}</select></label>'
+            f'<div><label for="{key}">{label}</label>'
+            f'<select id="{key}" class="form-select" name="{key}">'
+            f'<option value="">All</option>{options}</select></div>'
         )
     cards = []
     for entry in entries:
@@ -127,18 +128,21 @@ def render():
             for key in ("phase", "audience", "setup", "feature")
         )
         details = "".join(
-            f"<div><dt>{label}</dt><dd>{html.escape(', '.join(entry[key]))}</dd></div>"
+            f"<div><dt>{label}</dt><dd><ul class=\"tags\">"
+            + "".join(f'<li class="tag">{html.escape(value)}</li>' for value in entry[key])
+            + "</ul></dd></div>"
             for key, label in [("phase", "Phase"), ("audience", "Audience"),
                                ("setup", "Setup"), ("feature", "Copilot")]
         )
         path = html.escape(entry["path"], quote=True)
         cards.append(
             f'<li class="resource" {attributes}>\n'
-            f'  <article><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/'
+            f'  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/'
             f'blob/main/{path}">{html.escape(entry["title"])}</a></h3>\n'
-            f'  <p>{html.escape(entry["summary"])}</p>\n'
+            f'  <p class="summary">{html.escape(entry["summary"])}</p>\n'
             f'  <dl>{details}</dl>\n'
-            f'  <p class="source">{path}</p></article>\n</li>'
+            f'  <p class="source"><span class="sr-only">Source file: </span>{path}</p>'
+            f'</article>\n</li>'
         )
     template = (HERE / "page.html").read_text(encoding="utf-8")
     return (template.replace("{{filters}}", "\n".join(controls))

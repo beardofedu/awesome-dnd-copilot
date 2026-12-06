@@ -1,0 +1,10 @@
+{
+  "name": "awesome-dnd-copilot-catalog",
+  "private": true,
+  "description": "Pinned Primer sources for the vendored catalog stylesheet. Run vendor_primer.py after updating.",
+  "license": "MIT",
+  "devDependencies": {
+    "@primer/css": "22.3.3",
+    "@primer/primitives": "11.10.0"
+  }
+}
