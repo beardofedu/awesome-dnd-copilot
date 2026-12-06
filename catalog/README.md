@@ -1,5 +1,10 @@
 # Searchable resource catalog
 
+Browse the live catalog at <https://beardofedu.github.io/awesome-dnd-copilot/>.
+The [Pages workflow](../.github/workflows/pages.yml) rebuilds it from the current
+sources and redeploys on every push to `main`, so new or changed resources
+appear automatically.
+
 Open `index.html` directly in a browser, or preview from the repository root:
 
 ```bash
@@ -9,8 +14,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 The catalog is a static, public-facing directory of this library, not the
 campaign player-site template. It has no dependencies, remote scripts, fonts,
-analytics, network data requests, or hosting configuration. Opening or building
-it does not enable Pages, install resources, or publish anything. Resource links
+analytics, or network data requests. Opening or building it locally does not
+install resources or publish anything; only the Pages workflow on `main`
+deploys it. Resource links
 point to the repository's `main` branch on GitHub, so they also work when opening
 the catalog as a local file.
 
