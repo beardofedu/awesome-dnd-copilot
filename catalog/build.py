@@ -50,7 +50,8 @@ EXTRAS = [
 REPO_URL = "https://github.com/beardofedu/awesome-dnd-copilot"
 DEMO_REPORT = "campaign-maintenance/session-kits/campaign-playtester/example-report.md"
 DEMO_IMAGES = "examples/first-campaign/campaign/playtest-issues"
-DEMO_ISSUES_URL = "https://github.com/beardofedu/awesome-dnd-campaign-playtest-example/issues/1"
+DEMO_ISSUES_REPO = "https://github.com/beardofedu/awesome-dnd-campaign-playtest-example"
+DEMO_ISSUES_URL = f"{DEMO_ISSUES_REPO}/issues/1"
 
 
 def plain(text):
@@ -142,9 +143,12 @@ def render_demo():
     (parent_path, parent_title), *findings = demo_issues()
     width, height = png_size(parent_path)
     blob = f"{REPO_URL}/blob/main/"
+    # The demo issues were filed in report order: the parent is #1, PT-01 is #2, and so on.
     items = "".join(
-        f'<li><a href="{blob}{html.escape(path, quote=True)}">{html.escape(title)}</a></li>'
-        for path, title in findings
+        f'<li><a href="{DEMO_ISSUES_REPO}/issues/{number}">{html.escape(title)}</a> '
+        f'<span class="demo-meta">(#{number}, <a href="{blob}{html.escape(path, quote=True)}" '
+        f'aria-label="Image of PT-{number - 1:02d}">image</a>)</span></li>'
+        for number, (path, title) in enumerate(findings, start=2)
     )
     return (
         '<section class="panel demo" aria-labelledby="demo-heading">\n'
@@ -160,8 +164,9 @@ def render_demo():
         f'    <figure><a href="{blob}{parent_path}"><img src="{blob}{parent_path}?raw=true" '
         f'alt="Draft parent issue: {html.escape(parent_title, quote=True)}, with a findings '
         f'table and a sub-issues list" width="{width}" height="{height}" loading="lazy"></a>\n'
-        f'    <figcaption>{html.escape(parent_title)}</figcaption></figure>\n'
-        f'    <div><h3>Sub-issue images</h3><ol class="demo-list">{items}</ol></div>\n'
+        f'    <figcaption><a href="{DEMO_ISSUES_URL}">{html.escape(parent_title)}</a> '
+        '(#1)</figcaption></figure>\n'
+        f'    <div><h3>Filed sub-issues</h3><ol class="demo-list">{items}</ol></div>\n'
         '  </div>\n'
         '</section>'
     )

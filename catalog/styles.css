@@ -84,6 +84,7 @@ h1 {
 .demo figcaption { margin-top: var(--base-size-8); color: var(--fgColor-muted); font-size: var(--text-body-size-medium); }
 .demo-list { margin: 0; padding-left: var(--base-size-32); }
 .demo-list li { margin-bottom: var(--base-size-4); }
+.demo-meta { color: var(--fgColor-muted); font-size: var(--text-body-size-small); }
 .filters { background: var(--bgColor-muted); padding: var(--base-size-16); margin-bottom: var(--base-size-24); }
 .filters label { display: block; margin-bottom: var(--base-size-4); font-weight: var(--base-text-weight-semibold); }
 .filters .form-control, .filters .form-select { width: 100%; }
