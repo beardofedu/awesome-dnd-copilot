@@ -3,7 +3,7 @@
 Fill in only group-approved, non-sensitive shared facts.
 
 - Campaign name: To be agreed
-- Rules: D&D 5e; choose 2014 or 2024
+- Ruleset and edition: D&D 5e; choose 2014 or 2024
 - Allowed sources and house rules: To be agreed
 - Tone and starting level: To be agreed
 - Player-known starting situation: To be agreed

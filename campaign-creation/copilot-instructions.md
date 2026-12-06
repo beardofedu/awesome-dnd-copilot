@@ -18,9 +18,20 @@ When the user asks for campaign creation assistance:
 1. Ask clarifying questions about tone, themes, player count, and experience level if not provided
 2. Offer multiple options or variants when generating content so the DM can choose
 3. Keep internal consistency — reference previously established lore and tie new elements to existing ones
-4. Use D&D 5e rules and terminology by default unless another edition is specified
+4. Use D&D 5e rules and terminology by default unless another edition is specified (see **Rules edition**)
 5. Format output clearly: use headers, bullet points, and tables where appropriate
 6. Mark anything as **[OPTIONAL]** or **[PLACEHOLDER]** that the DM should customize
+
+## Rules edition
+
+- Read the "Ruleset and edition" line in `campaign.md`. Use that edition: D&D 5e
+  **2014** (SRD 5.1) or **2024** (SRD 5.2). The two differ in character
+  creation, some class features, spells, conditions, and monster stat blocks.
+- If the edition isn't recorded and the answer depends on it, ask, or give both
+  versions briefly and say which is which. Don't silently mix editions.
+- If the `srd-lookup` skill is installed, use it to check SRD text for the
+  chosen edition and cite the SRD. Don't quote non-SRD rules text or invent
+  page references.
 
 ## Output Formats
 

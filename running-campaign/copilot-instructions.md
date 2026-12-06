@@ -32,6 +32,17 @@ When the DM asks for help mid-session:
 | "Rule question: [X]" | Brief ruling, RAW citation if applicable, suggested adjudication |
 | "Players went off script" | 2–3 improvised hooks to bring the new direction to life |
 
+## Rules edition
+
+- Read the "Ruleset and edition" line in `campaign.md`. Use that edition: D&D 5e
+  **2014** (SRD 5.1) or **2024** (SRD 5.2). The two differ in character
+  creation, some class features, spells, conditions, and monster stat blocks.
+- If the edition isn't recorded and the answer depends on it, ask, or give both
+  versions briefly and say which is which. Don't silently mix editions.
+- If the `srd-lookup` skill is installed, use it to check SRD text for the
+  chosen edition and cite the SRD. Don't quote non-SRD rules text or invent
+  page references.
+
 ## Principles for Live Play
 
 - **Imperfection is fine**: A good-enough answer right now beats a perfect answer in five minutes

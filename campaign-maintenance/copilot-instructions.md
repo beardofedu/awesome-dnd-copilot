@@ -30,6 +30,17 @@ Use consistent formats so notes are scannable at a glance:
 - **Plot thread tracker**: Thread name, status (active/dormant/resolved), last update, next beat
 - **World calendar entry**: Date, event, affected NPCs/locations, party involvement
 
+## Rules edition
+
+- Read the "Ruleset and edition" line in `campaign.md`. Use that edition: D&D 5e
+  **2014** (SRD 5.1) or **2024** (SRD 5.2). The two differ in character
+  creation, some class features, spells, conditions, and monster stat blocks.
+- If the edition isn't recorded and the answer depends on it, ask, or give both
+  versions briefly and say which is which. Don't silently mix editions.
+- If the `srd-lookup` skill is installed, use it to check SRD text for the
+  chosen edition and cite the SRD. Don't quote non-SRD rules text or invent
+  page references.
+
 ## Storage Suggestions
 
 Recommend the DM organize campaign files like this:
