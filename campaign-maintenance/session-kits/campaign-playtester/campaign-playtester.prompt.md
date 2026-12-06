@@ -43,10 +43,13 @@ If any required input is missing, ask for it and stop.
 4. Check every category in the contract across the whole campaign, including
    cross-file contradictions.
 5. Draft findings with every required field, including two or three potential
-   solutions each. Rank them and keep at most 15 for filing.
-6. If issue filing is requested and you have read access to issues, search open
-   issues labeled `playtest` for matching `playtest-fingerprint` markers.
-   Move matches to "Already tracked".
+   solutions each. Rank the full list.
+6. If you have read access to issues, search open issues labeled `playtest`
+   for matching `playtest-fingerprint` markers, whether or not filing was
+   requested. Move matches to "Already tracked". Then keep up to 15 untracked
+   findings for filing and list the rest under "Not filed (over limit)". If the
+   search can't be completed, say so; the drafts are then draft-only and can't
+   be filed in this conversation.
 
 Return the complete parent issue body and every sub-issue body as Markdown
 drafts, rendered from the contract templates. Use `#PT-xx` placeholders where
@@ -58,20 +61,24 @@ issue numbers are not known yet. Then ask the DM:
 ## Phase 2: File issues (only after explicit approval)
 
 Do not create any issue until the DM replies with an explicit approval in this
-conversation. Approval covers only the drafts as shown, minus any findings the
+conversation, and only if the Phase 1 deduplication search completed. If it
+didn't, keep the drafts for the DM to file manually. Approval covers only the drafts as shown, minus any findings the
 DM dropped. If the DM asks for content changes, show the revised drafts and ask
 again.
 
 After approval:
 
-1. Create the parent issue first, with labels `playtest` and `playtest:report`.
-2. Create each sub-issue with labels `playtest`, `playtest:finding`, its
+1. Immediately before creating anything, repeat the open-issue fingerprint
+   search. Drop any finding that is now tracked and tell the DM. If the search
+   fails, stop and leave the drafts for manual filing.
+2. Create the parent issue first, with labels `playtest` and `playtest:report`.
+3. Create each sub-issue with labels `playtest`, `playtest:finding`, its
    category label, and its severity label. Link it to the parent as a
    sub-issue. Put the parent's number in its **Part of** line.
-3. Update the parent issue's findings table with the real sub-issue numbers.
+4. Update the parent issue's findings table with the real sub-issue numbers.
    This is the only edit you may make, and only to the parent issue you just
    created.
-4. If a label is missing or an API call fails, stop. Report which issues were
+5. If a label is missing or an API call fails, stop. Report which issues were
    created, and give the DM the remaining drafts to file manually. Do not retry
    automatically or create duplicates.
 

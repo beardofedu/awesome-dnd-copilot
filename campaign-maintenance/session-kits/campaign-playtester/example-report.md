@@ -137,7 +137,7 @@ Each sub-issue is linked to #100 as a GitHub sub-issue.
 **Labels:** `playtest`, `playtest:finding`, `playtest:clue-chain`, `severity:blocker`
 
 ```markdown
-<!-- playtest-fingerprint: clue-chain:arc-1-the-drowned-lights:scene-2-sister-mauds-shrine -->
+<!-- playtest-fingerprint: clue-chain:examples/first-campaign/campaign/arc-1-the-drowned-lights.md:scene-2-sister-mauds-shrine -->
 **Severity:** Blocker · **Confidence:** Medium · **Category:** Clue chain
 **Part of:** #100
 
@@ -182,7 +182,7 @@ hired party, the party cannot get the token (so Arc 2 is closed) or the rite
 **Labels:** `playtest`, `playtest:finding`, `playtest:endgame`, `severity:blocker`
 
 ```markdown
-<!-- playtest-fingerprint: endgame:arc-2-the-reed-court:arc-conclusion -->
+<!-- playtest-fingerprint: endgame:examples/first-campaign/campaign/arc-2-the-reed-court.md:arc-conclusion -->
 **Severity:** Blocker · **Confidence:** High · **Category:** Endgame reachability
 **Part of:** #100
 
@@ -224,7 +224,7 @@ None.
 **Labels:** `playtest`, `playtest:finding`, `playtest:npc-dependency`, `severity:major`
 
 ```markdown
-<!-- playtest-fingerprint: npc-dependency:finale-the-last-lantern:relighting-the-lantern -->
+<!-- playtest-fingerprint: npc-dependency:examples/first-campaign/campaign/finale-the-last-lantern.md:relighting-the-lantern -->
 **Severity:** Major · **Confidence:** High · **Category:** NPC dependency
 **Part of:** #100
 
@@ -265,7 +265,7 @@ rites" but never says she teaches the rite (arc-1:18).
 **Labels:** `playtest`, `playtest:finding`, `playtest:clue-chain`, `severity:major`
 
 ```markdown
-<!-- playtest-fingerprint: clue-chain:arc-1-the-drowned-lights:scene-1-the-dark-lantern -->
+<!-- playtest-fingerprint: clue-chain:examples/first-campaign/campaign/arc-1-the-drowned-lights.md:scene-1-the-dark-lantern -->
 **Severity:** Major · **Confidence:** High · **Category:** Clue chain
 **Part of:** #100
 
@@ -305,7 +305,7 @@ None.
 **Labels:** `playtest`, `playtest:finding`, `playtest:progression`, `severity:major`
 
 ```markdown
-<!-- playtest-fingerprint: progression:finale-the-last-lantern:arrival -->
+<!-- playtest-fingerprint: progression:examples/first-campaign/campaign/finale-the-last-lantern.md:arrival -->
 **Severity:** Major · **Confidence:** High · **Category:** Progression
 **Part of:** #100
 
@@ -348,7 +348,7 @@ None.
 **Labels:** `playtest`, `playtest:finding`, `playtest:continuity`, `severity:major`
 
 ```markdown
-<!-- playtest-fingerprint: continuity:arc-2-the-reed-court:entering-the-court -->
+<!-- playtest-fingerprint: continuity:examples/first-campaign/campaign/arc-2-the-reed-court.md:entering-the-court -->
 **Severity:** Major · **Confidence:** High · **Category:** Continuity
 **Part of:** #100
 
@@ -389,7 +389,7 @@ None.
 **Labels:** `playtest`, `playtest:finding`, `playtest:hook`, `severity:major`
 
 ```markdown
-<!-- playtest-fingerprint: hook:arc-1-the-drowned-lights:hook -->
+<!-- playtest-fingerprint: hook:examples/first-campaign/campaign/arc-1-the-drowned-lights.md:hook -->
 **Severity:** Major · **Confidence:** High · **Category:** Hooks and motivation
 **Part of:** #100
 
@@ -428,7 +428,7 @@ None.
 **Labels:** `playtest`, `playtest:finding`, `playtest:continuity`, `severity:minor`
 
 ```markdown
-<!-- playtest-fingerprint: continuity:arc-2-the-reed-court:revelation -->
+<!-- playtest-fingerprint: continuity:examples/first-campaign/campaign/arc-2-the-reed-court.md:revelation -->
 **Severity:** Minor · **Confidence:** Medium · **Category:** Continuity
 **Part of:** #100
 
@@ -467,7 +467,7 @@ think "Harl" is a relative or a different person, which blurs the reveal.
 **Labels:** `playtest`, `playtest:finding`, `playtest:loose-thread`, `severity:minor`
 
 ```markdown
-<!-- playtest-fingerprint: loose-thread:arc-1-the-drowned-lights:scene-3-night-on-the-causeway -->
+<!-- playtest-fingerprint: loose-thread:examples/first-campaign/campaign/arc-1-the-drowned-lights.md:scene-3-night-on-the-causeway -->
 **Severity:** Minor · **Confidence:** High · **Category:** Loose threads
 **Part of:** #100
 
@@ -507,7 +507,7 @@ None.
 **Labels:** `playtest`, `playtest:finding`, `playtest:agency`, `severity:question`
 
 ```markdown
-<!-- playtest-fingerprint: agency:finale-the-last-lantern:the-lamplighter -->
+<!-- playtest-fingerprint: agency:examples/first-campaign/campaign/finale-the-last-lantern.md:the-lamplighter -->
 **Severity:** Question · **Confidence:** Medium · **Category:** Player agency
 **Part of:** #100
 

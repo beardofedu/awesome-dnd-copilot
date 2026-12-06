@@ -86,7 +86,7 @@ explaining why.
 ## Deduplication across runs
 
 Each sub-issue body carries a hidden
-`<!-- playtest-fingerprint: category:file:heading -->` marker. Later runs
+`<!-- playtest-fingerprint: category:path/to/file.md:heading -->` marker. Later runs
 search open `playtest` issues for these markers. If a finding is already
 tracked, it is listed under "Already tracked" in the new report instead of
 being filed again. When you fix a finding, close its issue so a future

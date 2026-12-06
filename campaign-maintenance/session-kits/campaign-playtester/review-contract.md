@@ -104,12 +104,14 @@ Each finding has:
   with a one-line trade-off. Offer options the DM can choose between. Do not
   write replacement prose or declare new canon.
 - **Assumptions and questions:** anything the finding depends on.
-- **Fingerprint:** `<category>:<primary-file-stem>:<heading-slug>`, for example
-  `clue-chain:arc-1-the-drowned-lights:scene-1-the-dark-lantern`. It identifies
-  the finding across runs for deduplication.
+- **Fingerprint:** `<category>:<primary-file-path>:<heading-slug>`, where the
+  path is repository-relative, for example
+  `clue-chain:campaign/arc-1-the-drowned-lights.md:scene-1-the-dark-lantern`.
+  It identifies the finding across runs for deduplication.
 
-Rank findings by severity, then by how many personas hit them. File at most
-**15** sub-issues per run. Summarize any remaining findings in the parent issue
+Rank findings by severity, then by how many personas hit them. Deduplicate the
+full ranked list first, then file at most **15** untracked findings per run, in
+rank order. Summarize the remaining untracked findings in the parent issue
 under "Not filed (over limit)".
 
 ## Deduplication
@@ -160,7 +162,7 @@ stalled, and finding IDs. Five to ten lines each.>
 
 ### Not filed (over limit)
 
-<Findings ranked below the 15 filed sub-issues, or "None".>
+<Untracked findings ranked below the 15 filed sub-issues, or "None".>
 
 ### Files reviewed
 
