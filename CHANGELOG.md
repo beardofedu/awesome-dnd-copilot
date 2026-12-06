@@ -17,7 +17,8 @@ instructions and the maintainer checklist.
   `examples/first-campaign`, which now includes a short, deliberately flawed
   draft campaign. Images of the draft issues are in
   `examples/first-campaign/campaign/playtest-issues/` and linked from a demo
-  section on the catalog site.
+  section on the catalog site. The demo issues are filed in the
+  `beardofedu/awesome-dnd-campaign-playtest-example` repository.
 
 ## Unversioned baseline
 

@@ -17,7 +17,9 @@ do not copy it into a real campaign.
 ## Playtest issue images
 
 [`playtest-issues/`](playtest-issues/) holds images of the draft issues from
-the demo run, rendered as they would appear on GitHub. Nothing was filed.
+the demo run, rendered as they would appear on GitHub. The filed versions are
+in [awesome-dnd-campaign-playtest-example](https://github.com/beardofedu/awesome-dnd-campaign-playtest-example/issues), starting with the
+[parent report](https://github.com/beardofedu/awesome-dnd-campaign-playtest-example/issues/1).
 
 ![Draft parent playtest report issue](playtest-issues/parent-report.png)
 

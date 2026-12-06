@@ -47,6 +47,8 @@ class CatalogTests(unittest.TestCase):
                 link = attrs[attribute]
                 if link.startswith("#"):
                     self.assertIn(link[1:], ids)
+                elif link.startswith(build.DEMO_ISSUES_REPO + "/issues/"):
+                    continue
                 elif link.startswith("https:"):
                     url = urlparse(link)
                     self.assertEqual(url.netloc, "github.com")
@@ -112,6 +114,9 @@ class CatalogTests(unittest.TestCase):
         links = {attrs["href"].removeprefix(prefix) for tag, attrs in page.tags
                  if tag == "a" and attrs.get("href", "").endswith(".png")}
         self.assertEqual(sorted(links), images)
+        issues = [attrs["href"] for tag, attrs in page.tags
+                  if tag == "a" and attrs.get("href", "").startswith(build.DEMO_ISSUES_REPO)]
+        self.assertEqual(issues[1:], [f"{build.DEMO_ISSUES_REPO}/issues/{n}" for n in range(1, 12)])
         demo_images = [attrs for tag, attrs in page.tags
                        if tag == "img" and build.DEMO_IMAGES in attrs.get("src", "")]
         self.assertEqual(len(demo_images), 1)
