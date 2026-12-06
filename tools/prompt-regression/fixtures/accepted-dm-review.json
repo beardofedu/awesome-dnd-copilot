@@ -1,0 +1,36 @@
+{
+  "id": "accepted-dm-review",
+  "expected": "pass",
+  "synthetic": true,
+  "output": {
+    "schemaVersion": 1,
+    "kit": "player-submissions-dm-review",
+    "audience": "dm",
+    "reviewStatus": "draft",
+    "source": {
+      "dmIssueNumber": 12,
+      "dmIssueUrl": "https://example.invalid/dm/issues/12",
+      "playerIssueUrl": "https://example.invalid/party/issues/5",
+      "playerIssueNumber": 5,
+      "playerRevision": "body:2026-03-01T08:00:00Z;last-comment:301@2026-03-01T08:30:00Z",
+      "transferRevision": "transfer-a",
+      "revision": "player:5@body:2026-03-01T08:00:00Z;last-comment:301@2026-03-01T08:30:00Z;transfer:transfer-a"
+    },
+    "submission": {
+      "session": null,
+      "type": "Question for the DM",
+      "character": "Rowan",
+      "rulesVersion": null,
+      "intent": "Rowan wants to ask whether the ferry runs at night.",
+      "knownContext": [],
+      "uncertainties": ["The ferry schedule is unknown."]
+    },
+    "dmReview": {
+      "questionsToClarify": [],
+      "possibleConsiderations": ["The DM may decide whether the ferryman is available."],
+      "playerFacingReplyDraft": "Thanks! I'll answer before next session.",
+      "decisionOwner": "DM"
+    },
+    "updatedAt": "2026-03-01T09:00:00Z"
+  }
+}

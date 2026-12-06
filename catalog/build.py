@@ -27,6 +27,10 @@ AUDIENCES = {
     "campaign-maintenance/session-kits/player-safe-release/README.md": [
         "DM", "Players"
     ],
+    "campaign-creation/agents/character-builder.md": ["Players"],
+    "campaign-maintenance/agents/level-up-advisor.md": ["Players"],
+    "campaign-maintenance/skills/player-safe-export-check/SKILL.md": ["DM", "Players"],
+    "running-campaign/skills/srd-lookup/SKILL.md": ["DM", "Players"],
 }
 EXTRAS = [
     ("campaign-creation/templates/campaign-starter/README.md",
@@ -62,13 +66,17 @@ def plain(text):
 
 def source_text(path):
     text = (ROOT / path).read_text(encoding="utf-8")
-    title = re.search(r"^# (.+)$", text, re.MULTILINE)
+    if "/prompts/" in path:
+        name = Path(path).name.removesuffix(".prompt.md")
+        title = re.match(r"(.+)", name.replace("-", " ").capitalize() + " prompt")
+    else:
+        title = re.search(r"^# (.+)$", text, re.MULTILINE)
     if not title:
         raise ValueError(f"{path}: missing resource title")
-    if "/agents/" in path:
+    if "/agents/" in path or "/prompts/" in path or path.endswith("/SKILL.md"):
         description = re.search(r"^description: (.+)$", text, re.MULTILINE)
         if not description:
-            raise ValueError(f"{path}: missing agent description")
+            raise ValueError(f"{path}: missing front-matter description")
         summary = description.group(1)
     else:
         summary = text[title.end():].strip().split("\n\n", 1)[0]
@@ -111,6 +119,19 @@ def resources():
                 setups.append("Optional agentic workflow")
             if (kit / "submission-form.yml").is_file():
                 setups.append("Issue form")
+            entries.append(resource(relative, [phase],
+                                    AUDIENCES.get(relative, ["DM"]),
+                                    setups, features))
+        for path in sorted((ROOT / folder / "prompts").glob("*.prompt.md")):
+            relative = path.relative_to(ROOT).as_posix()
+            entries.append(resource(relative, [phase],
+                                    AUDIENCES.get(relative, ["DM"]),
+                                    ["Copy-in prompt file"], ["Prompt files"]))
+        for path in sorted((ROOT / folder / "skills").glob("*/SKILL.md")):
+            relative = path.relative_to(ROOT).as_posix()
+            setups, features = ["Copy-in skill"], ["Agent Skills"]
+            if list(path.parent.glob("*.py")):
+                setups.append("Local Python")
             entries.append(resource(relative, [phase],
                                     AUDIENCES.get(relative, ["DM"]),
                                     setups, features))

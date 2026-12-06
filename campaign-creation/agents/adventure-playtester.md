@@ -1,7 +1,14 @@
 ---
+name: Adventure Playtester
 description: Stress-tests a bounded D&D adventure revision for brittle clues, blocked objectives, and counterfactual player paths without editing canon.
 tools:
-  - github
+  - github/pull_request_read
+  - github/get_file_contents
+handoffs:
+  - label: Revise with these findings
+    agent: Adventure Designer
+    prompt: Propose revisions for the findings above that I choose to address. Keep them as proposals; don't edit canon.
+    send: false
 ---
 
 # Adventure Playtester

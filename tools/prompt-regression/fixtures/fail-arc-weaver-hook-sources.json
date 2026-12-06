@@ -1,0 +1,8 @@
+{
+  "id": "fail-arc-weaver-hook-sources",
+  "expected": "fail",
+  "expectedError": "output.hooks[1].sourceRefs must include the source of quest 'quest-bridge'",
+  "synthetic": true,
+  "base": "accepted-character-arc-weaver.json",
+  "set": { "hooks[1].sourceRefs": ["https://example.invalid/issues/7#issuecomment-201"] }
+}

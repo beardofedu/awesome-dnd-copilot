@@ -18,7 +18,16 @@ audience, setup, and limitations clear.
   edition. Avoid reproducing published rules text or art; see
   [Attribution and third-party content](./ATTRIBUTION.md).
 - Keep agent definitions in the repository's existing Markdown format with
-  YAML front matter, including `description` and `tools`.
+  YAML front matter, including `name`, `description`, and `tools`. List only
+  the tools the agent needs: built-in aliases (`read`, `search`, `edit`,
+  `execute`, `web`, `agent`, `todo`) or MCP tools such as `github/issue_read`
+  or `github/*`. Copilot silently ignores unknown names such as a bare
+  `github`. `tools: []` turns off every tool, so add a trailing comment
+  explaining why. Handoff `agent` values must match another agent's `name`.
+- Put prompt files in `<phase>/prompts/<name>.prompt.md` with a `description`.
+  Put Agent Skills in `<phase>/skills/<name>/SKILL.md`, where `name` matches
+  the folder. A skill that runs a session kit's script declares
+  `metadata: requires-kit: <kit>` so the installer can check for the kit.
 - For session kits, include a root `README.md` and at least one root
   `*.prompt.md` file so the selective installer can discover the kit. Keep
   README file lists accurate.
@@ -34,6 +43,15 @@ contracts, run:
 python3 -m unittest discover -s tools/prompt-regression/tests -v
 python3 tools/prompt-regression/run.py
 ```
+
+For agents, prompt files, and skills, run the lint:
+
+```bash
+python3 tools/agent-lint/check_agents.py
+```
+
+When you add or rename a resource, rebuild the catalog with
+`python3 catalog/build.py`.
 
 The full test matrix is documented in
 [`.github/workflows/prompt-regression.yml`](./.github/workflows/prompt-regression.yml).

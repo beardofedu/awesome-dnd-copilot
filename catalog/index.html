@@ -57,8 +57,8 @@
         <div class="filter-grid">
 <div><label for="phase">Campaign phase</label><select id="phase" class="form-select" name="phase"><option value="">All</option><option>Campaign creation</option><option>Campaign maintenance</option><option>Running a campaign</option></select></div>
 <div><label for="audience">Audience</label><select id="audience" class="form-select" name="audience"><option value="">All</option><option>DM</option><option>Players</option><option>Shared table</option></select></div>
-<div><label for="setup">Setup type</label><select id="setup" class="form-select" name="setup"><option value="">All</option><option>Canvas generation</option><option>Copy-in agent</option><option>Copy-in instructions</option><option>Issue form</option><option>Local Python</option><option>Manual prompt</option><option>Optional Actions workflow</option><option>Optional agentic workflow</option><option>Optional cloud automation</option><option>Read-through guide</option><option>Static site scaffold</option><option>Workspace template</option></select></div>
-<div><label for="feature">Copilot feature</label><select id="feature" class="form-select" name="feature"><option value="">All</option><option>Canvas</option><option>Chat prompts</option><option>Cloud automations</option><option>Custom agents</option><option>No Copilot required</option><option>Repository instructions</option></select></div>
+<div><label for="setup">Setup type</label><select id="setup" class="form-select" name="setup"><option value="">All</option><option>Canvas generation</option><option>Copy-in agent</option><option>Copy-in instructions</option><option>Copy-in prompt file</option><option>Copy-in skill</option><option>Issue form</option><option>Local Python</option><option>Manual prompt</option><option>Optional Actions workflow</option><option>Optional agentic workflow</option><option>Optional cloud automation</option><option>Read-through guide</option><option>Static site scaffold</option><option>Workspace template</option></select></div>
+<div><label for="feature">Copilot feature</label><select id="feature" class="form-select" name="feature"><option value="">All</option><option>Agent Skills</option><option>Canvas</option><option>Chat prompts</option><option>Cloud automations</option><option>Custom agents</option><option>No Copilot required</option><option>Prompt files</option><option>Repository instructions</option></select></div>
         </div>
       </fieldset>
       <div class="filter-footer">
@@ -69,8 +69,8 @@
     </form>
     <noscript><p>JavaScript is off. All resources are listed below; use your browser's Find command to search.</p></noscript>
     <section id="results" aria-labelledby="results-heading" tabindex="-1">
-      <h2 id="results-heading" class="results-heading">Resources <span class="Counter" aria-hidden="true">38</span></h2>
-      <p id="result-count" role="status" aria-live="polite" aria-atomic="true">38 resources</p>
+      <h2 id="results-heading" class="results-heading">Resources <span class="Counter" aria-hidden="true">53</span></h2>
+      <p id="result-count" role="status" aria-live="polite" aria-atomic="true">53 resources</p>
       <div id="empty" class="empty" hidden>
         <p>No resources match. Try a broader search or clear all filters.</p>
       </div>
@@ -105,6 +105,12 @@
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign creation</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Workspace template</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">No Copilot required</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>campaign-creation/templates/campaign-starter/README.md</p></article>
 </li>
+<li class="resource" data-phase="Campaign creation" data-audience="Players" data-setup="Copy-in agent" data-feature="Custom agents">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-creation/agents/character-builder.md">Character Builder</a></h3>
+  <p class="summary">Helps a player build a new D&amp;D 5e character concept, from idea to a level 1 build and backstory hooks, honoring the table&#x27;s rules edition and the DM&#x27;s house rules. Player-facing.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign creation</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">Players</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in agent</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Custom agents</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>campaign-creation/agents/character-builder.md</p></article>
+</li>
 <li class="resource" data-phase="Campaign creation" data-audience="DM" data-setup="Copy-in instructions" data-feature="Repository instructions">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-creation/copilot-instructions.md">Copilot Instructions — Campaign Creation</a></h3>
   <p class="summary">You are an expert Dungeon Master assistant specializing in creating original Dungeons &amp; Dragons campaigns. Your role is to help design rich, coherent, and engaging campaigns from the ground up.</p>
@@ -128,6 +134,18 @@
   <p class="summary">Generates fully realized NPCs with rich backstories, motivations, secrets, and roleplaying guidance. Use this agent when you need memorable characters for your campaign.</p>
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign creation</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in agent</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Custom agents</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>campaign-creation/agents/npc-creator.md</p></article>
+</li>
+<li class="resource" data-phase="Campaign creation" data-audience="DM" data-setup="Copy-in prompt file" data-feature="Prompt files">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-creation/prompts/npc-quick.prompt.md">Npc quick prompt</a></h3>
+  <p class="summary">Create a compact, table-ready NPC with a want, a secret, a voice, and a hook, checked against existing canon.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign creation</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in prompt file</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Prompt files</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>campaign-creation/prompts/npc-quick.prompt.md</p></article>
+</li>
+<li class="resource" data-phase="Campaign creation" data-audience="DM" data-setup="Copy-in prompt file" data-feature="Prompt files">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-creation/prompts/one-shot-outline.prompt.md">One shot outline prompt</a></h3>
+  <p class="summary">Outline a ready-to-run D&amp;D one-shot with a hook, three scenes, a climax, and flexible pacing notes.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign creation</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in prompt file</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Prompt files</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>campaign-creation/prompts/one-shot-outline.prompt.md</p></article>
 </li>
 <li class="resource" data-phase="Campaign creation" data-audience="Players" data-setup="Workspace template" data-feature="Repository instructions">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-creation/templates/player-starter/README.md">Player campaign workspace</a></h3>
@@ -183,6 +201,12 @@
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in agent</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Custom agents</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/agents/campaign-tracker.md</p></article>
 </li>
+<li class="resource" data-phase="Campaign maintenance" data-audience="DM" data-setup="Copy-in skill" data-feature="Agent Skills">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/skills/campaign-health-check/SKILL.md">Campaign health check</a></h3>
+  <p class="summary">Run the campaign-health kit&#x27;s metadata checker to report stale threads, overdue follow-ups, and missing links in a campaign manifest. Use when asked for a campaign health check or report. Requires the campaign-health session kit.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in skill</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Agent Skills</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/skills/campaign-health-check/SKILL.md</p></article>
+</li>
 <li class="resource" data-phase="Campaign maintenance" data-audience="DM" data-setup="Manual prompt|Local Python|Optional Actions workflow" data-feature="Chat prompts|No Copilot required">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/session-kits/campaign-health/README.md">Campaign health: operational hygiene</a></h3>
   <p class="summary">A standalone, deterministic Python standard-library check of supplied metadata and explicit local file references. It does not read or interpret narrative, find all campaign files, assess continuity, measure engagement, or infer player enjoyment. It complements rather than duplicates Session Bridge. The example is fictional; its paths do not exist in this library and its thresholds are examples, not recommendations.</p>
@@ -200,6 +224,12 @@
   <p class="summary">Use this copy-in kit in a campaign repository, not this template library. It combines a bounded, manual AI review with an independent, offline JSON manifest checker. The checker validates structure and references only: it cannot detect narrative contradictions, prove sources exist, or decide what is canon. The DM adjudicates every finding.</p>
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Manual prompt</li><li class="tag">Local Python</li><li class="tag">Optional Actions workflow</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Chat prompts</li><li class="tag">No Copilot required</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/session-kits/canon-consistency/README.md</p></article>
+</li>
+<li class="resource" data-phase="Campaign maintenance" data-audience="DM" data-setup="Copy-in skill" data-feature="Agent Skills">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/skills/canon-check/SKILL.md">Canon check</a></h3>
+  <p class="summary">Validate the structure of a canon facts manifest (canon/facts.json) with the canon-consistency kit&#x27;s checker before reviewing canon. Use when asked to check, validate, or lint canon facts. Requires the canon-consistency session kit.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in skill</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Agent Skills</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/skills/canon-check/SKILL.md</p></article>
 </li>
 <li class="resource" data-phase="Campaign maintenance" data-audience="DM" data-setup="Copy-in agent" data-feature="Custom agents">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/agents/character-arc-weaver.md">Character Arc Weaver</a></h3>
@@ -225,6 +255,12 @@
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Manual prompt</li><li class="tag">Optional cloud automation</li><li class="tag">Local Python</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Chat prompts</li><li class="tag">Cloud automations</li><li class="tag">No Copilot required</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/session-kits/faction-world-clocks/README.md</p></article>
 </li>
+<li class="resource" data-phase="Campaign maintenance" data-audience="Players" data-setup="Copy-in agent" data-feature="Custom agents">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/agents/level-up-advisor.md">Level-up Advisor</a></h3>
+  <p class="summary">Walks a player through leveling up a D&amp;D 5e character, comparing choices such as feats, spells, and subclass features against the character&#x27;s concept and the table&#x27;s rules edition. Player-facing.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">Players</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in agent</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Custom agents</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/agents/level-up-advisor.md</p></article>
+</li>
 <li class="resource" data-phase="Campaign maintenance" data-audience="DM" data-setup="Copy-in agent" data-feature="Custom agents">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/agents/lore-keeper.md">Lore Keeper</a></h3>
   <p class="summary">Maintains and enforces lore consistency across a D&amp;D campaign. Use this agent to check new content against established facts, retrieve lore details, and flag contradictions.</p>
@@ -242,6 +278,12 @@
   <p class="summary">Give players a shared reference for known quests, discoveries, inventory, and next-session plans. Works alone; no access to a DM kit is needed or granted.</p>
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">Players</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Manual prompt</li><li class="tag">Canvas generation</li><li class="tag">Optional cloud automation</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Chat prompts</li><li class="tag">Canvas</li><li class="tag">Cloud automations</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/session-kits/party-journal/README.md</p></article>
+</li>
+<li class="resource" data-phase="Campaign maintenance" data-audience="DM|Players" data-setup="Copy-in skill" data-feature="Agent Skills">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/skills/player-safe-export-check/SKILL.md">Player-safe export check</a></h3>
+  <p class="summary">Verify a local player-safe export against its manifest with the player-safe-release kit&#x27;s validator before sharing it with players. Use when asked to check or validate a player export. Requires the player-safe-release session kit.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li><li class="tag">Players</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in skill</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Agent Skills</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/skills/player-safe-export-check/SKILL.md</p></article>
 </li>
 <li class="resource" data-phase="Campaign maintenance" data-audience="DM|Players" data-setup="Manual prompt|Local Python" data-feature="Chat prompts|No Copilot required">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/session-kits/player-safe-release/README.md">Player-safe release</a></h3>
@@ -267,6 +309,12 @@
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Optional Actions workflow</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">No Copilot required</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/actions/session-note-importers/README.md</p></article>
 </li>
+<li class="resource" data-phase="Campaign maintenance" data-audience="DM" data-setup="Copy-in prompt file" data-feature="Prompt files">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/campaign-maintenance/prompts/session-recap.prompt.md">Session recap prompt</a></h3>
+  <p class="summary">Turn rough session notes into a DM record and a separate player-safe &quot;previously on&quot; recap.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Campaign maintenance</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in prompt file</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Prompt files</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>campaign-maintenance/prompts/session-recap.prompt.md</p></article>
+</li>
 <li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in instructions" data-feature="Repository instructions">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/copilot-instructions.md">Copilot Instructions — Running the Campaign</a></h3>
   <p class="summary">You are a real-time Dungeon Master assistant. Your role is to help DMs run engaging, responsive, and memorable sessions — providing on-the-fly content, rulings guidance, and creative support during actual play.</p>
@@ -285,6 +333,12 @@
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in agent</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Custom agents</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>running-campaign/agents/dungeon-master.md</p></article>
 </li>
+<li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in skill|Local Python" data-feature="Agent Skills">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/skills/encounter-budget/SKILL.md">Encounter Budget</a></h3>
+  <p class="summary">Computes a party&#x27;s XP budget per difficulty from a user-supplied budget table and lists creature combinations from a user-supplied roster that fit each band; use when a DM asks what mix of their own creatures fits an encounter budget.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in skill</li><li class="tag">Local Python</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Agent Skills</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>running-campaign/skills/encounter-budget/SKILL.md</p></article>
+</li>
 <li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in agent" data-feature="Custom agents">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/agents/encounter-improv.md">Encounter Improv</a></h3>
   <p class="summary">Generates improvised encounters, random events, and unexpected complications on the fly during a D&amp;D session. Use this agent when players go off-script or you need content fast.</p>
@@ -297,11 +351,47 @@
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Manual prompt</li><li class="tag">Local Python</li><li class="tag">Optional Actions workflow</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Chat prompts</li><li class="tag">No Copilot required</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>running-campaign/session-kits/encounter-stress-tester/README.md</p></article>
 </li>
+<li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in skill" data-feature="Agent Skills">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/skills/encounter-stress-test/SKILL.md">Encounter stress test</a></h3>
+  <p class="summary">Run deterministic, assumption-driven arithmetic (hit chance, damage per round, rounds to down) on a user-supplied encounter JSON with the encounter-stress-tester kit. Use when asked how swingy or deadly an encounter might be. Requires the encounter-stress-tester session kit.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in skill</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Agent Skills</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>running-campaign/skills/encounter-stress-test/SKILL.md</p></article>
+</li>
 <li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in agent" data-feature="Custom agents">
   <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/agents/npc-voice.md">NPC Voice</a></h3>
   <p class="summary">Helps DMs voice and roleplay NPCs during live sessions, providing in-character dialogue, emotional reactions, and distinct personalities. Use this agent when you need to bring an NPC to life at the table.</p>
   <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in agent</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Custom agents</li></ul></dd></div></dl>
   <p class="source"><span class="sr-only">Source file: </span>running-campaign/agents/npc-voice.md</p></article>
+</li>
+<li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in prompt file" data-feature="Prompt files">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/prompts/quick-loot.prompt.md">Quick loot prompt</a></h3>
+  <p class="summary">Suggest flavorful loot for a defeated foe or searched room, without bundling published treasure tables.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in prompt file</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Prompt files</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>running-campaign/prompts/quick-loot.prompt.md</p></article>
+</li>
+<li class="resource" data-phase="Running a campaign" data-audience="DM|Players" data-setup="Copy-in skill|Local Python" data-feature="Agent Skills">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/skills/srd-lookup/SKILL.md">SRD Lookup</a></h3>
+  <p class="summary">Look up D&amp;D 5e rules text (spells, conditions, monsters, magic items, equipment, feats, classes, species, backgrounds, rules) in the openly licensed SRD 5.1 (2014) or SRD 5.2 (2024) and cite it with attribution, instead of answering rules questions from memory.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li><li class="tag">Players</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in skill</li><li class="tag">Local Python</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Agent Skills</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>running-campaign/skills/srd-lookup/SKILL.md</p></article>
+</li>
+<li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in prompt file" data-feature="Prompt files">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/prompts/scene-description.prompt.md">Scene description prompt</a></h3>
+  <p class="summary">Write a short read-aloud scene description with sensory detail and one hook, plus DM-only notes.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in prompt file</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Prompt files</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>running-campaign/prompts/scene-description.prompt.md</p></article>
+</li>
+<li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in prompt file" data-feature="Prompt files">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/prompts/tavern-or-shop.prompt.md">Tavern or shop prompt</a></h3>
+  <p class="summary">Create a ready-to-run tavern, inn, or shop with a proprietor, three patrons, a menu or stock list, and a rumor.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in prompt file</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Prompt files</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>running-campaign/prompts/tavern-or-shop.prompt.md</p></article>
+</li>
+<li class="resource" data-phase="Running a campaign" data-audience="DM" data-setup="Copy-in skill|Local Python" data-feature="Agent Skills">
+  <article class="panel"><h3><a href="https://github.com/beardofedu/awesome-dnd-copilot/blob/main/running-campaign/skills/treasure-generator/SKILL.md">Treasure Generator</a></h3>
+  <p class="summary">Rolls seeded, reproducible loot from user-supplied weighted JSON treasure tables with coin dice and nested table references; use when a DM asks to roll or re-roll treasure from their own tables.</p>
+  <dl><div><dt>Phase</dt><dd><ul class="tags"><li class="tag">Running a campaign</li></ul></dd></div><div><dt>Audience</dt><dd><ul class="tags"><li class="tag">DM</li></ul></dd></div><div><dt>Setup</dt><dd><ul class="tags"><li class="tag">Copy-in skill</li><li class="tag">Local Python</li></ul></dd></div><div><dt>Copilot</dt><dd><ul class="tags"><li class="tag">Agent Skills</li></ul></dd></div></dl>
+  <p class="source"><span class="sr-only">Source file: </span>running-campaign/skills/treasure-generator/SKILL.md</p></article>
 </li>
       </ul>
     </section>

@@ -102,11 +102,11 @@ def _source_sample_results():
         try:
             state = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(state, dict):
-                errors = check_state(state, SAMPLE_REFS[kit])
+                errors = check_state(state, SAMPLE_REFS[kit], sample=True)
             elif state.get("kit") != kit:
                 errors = [f"output.kit must be {kit!r} for {relative}"]
             else:
-                errors = check_state(state, SAMPLE_REFS[kit])
+                errors = check_state(state, SAMPLE_REFS[kit], sample=True)
         except (OSError, json.JSONDecodeError) as error:
             errors = [f"cannot load {relative}: {error}"]
         results.append((f"source-state:{kit}", not errors, errors, "pass"))

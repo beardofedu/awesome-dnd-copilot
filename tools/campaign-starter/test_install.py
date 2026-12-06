@@ -145,6 +145,43 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(installer.main(["--list"]), 0)
         self.assertIn("Profiles:", output.getvalue())
 
+    def test_prompts_and_skills_install_to_github_folders(self):
+        self.write("running-campaign/prompts/quick-loot.prompt.md", "loot prompt")
+        self.write("running-campaign/prompts/notes.md", "not a prompt file")
+        self.write("running-campaign/skills/lookup/SKILL.md", "---\nname: lookup\n---\n")
+        self.write("running-campaign/skills/lookup/tests/test_lookup.py", "tests")
+        self.write("running-campaign/skills/broken/README.md", "no SKILL.md")
+        self.commit()
+        prompts, skills = installer.discover_customizations(self.source)
+        self.assertEqual(sorted(prompts), ["running-campaign/quick-loot.prompt.md"])
+        self.assertEqual(sorted(skills), ["running-campaign/lookup"])
+        entries = installer.plan(self.source, self.dest, "campaign-creation", [], [], False,
+                                 prompt_names=["running-campaign/quick-loot.prompt.md"],
+                                 skill_names=["running-campaign/lookup"])
+        installer.apply(entries, self.dest)
+        self.assertEqual((self.dest / ".github/prompts/quick-loot.prompt.md").read_text(), "loot prompt")
+        self.assertTrue((self.dest / ".github/skills/lookup/SKILL.md").is_file())
+        self.assertTrue((self.dest / ".github/skills/lookup/tests/test_lookup.py").is_file())
+        with self.assertRaisesRegex(installer.InstallError, "Unknown or incomplete skill"):
+            installer.plan(self.source, self.dest, "campaign-creation", [], [], False,
+                           skill_names=["running-campaign/broken"])
+
+    def test_skill_that_wraps_a_kit_requires_that_kit(self):
+        self.write("running-campaign/skills/wrap/SKILL.md",
+                   "---\nname: wrap\nmetadata:\n  requires-kit: first\n---\n\nRun it.\n")
+        self.commit()
+        with self.assertRaisesRegex(installer.InstallError, "requires the first session kit; "
+                                    "add --kit running-campaign/first"):
+            installer.plan(self.source, self.dest, "campaign-creation", [], [], False,
+                           skill_names=["running-campaign/wrap"])
+        entries = installer.plan(self.source, self.dest, "campaign-creation", [],
+                                 ["running-campaign/first"], False,
+                                 skill_names=["running-campaign/wrap"])
+        self.assertIn(self.dest / ".github/skills/wrap/SKILL.md", [dst for _, dst, _ in entries])
+        (self.dest / ".github/session-kits/first").mkdir(parents=True)
+        installer.plan(self.source, self.dest, "campaign-creation", [], [], False,
+                       skill_names=["running-campaign/wrap"])
+
     def test_site_only_preserves_existing_player_instructions(self):
         instructions = self.dest / ".github/copilot-instructions.md"
         instructions.parent.mkdir()

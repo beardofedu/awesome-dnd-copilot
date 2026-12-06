@@ -2,6 +2,8 @@
 
 import json
 import math
+import re
+from datetime import date, datetime
 from pathlib import Path
 
 
@@ -10,11 +12,16 @@ SAMPLE_PATHS = {
     "session-bridge": Path("campaign-maintenance/session-kits/session-bridge/state.example.json"),
     "party-journal": Path("campaign-maintenance/session-kits/party-journal/state.example.json"),
     "dm-session-cockpit": Path("running-campaign/session-kits/dm-session-cockpit/state.example.json"),
+    "character-arc-weaver": Path("campaign-maintenance/session-kits/character-arc-weaver/sample.output.json"),
+    "continuity-dashboard": Path("campaign-maintenance/session-kits/continuity-dashboard/state.example.json"),
+    "player-submissions-dm-review": Path(
+        "campaign-maintenance/session-kits/player-submissions/dm-review/sample-draft.json"
+    ),
 }
 AUDIENCES = {"session-bridge": "dm", "party-journal": "player", "dm-session-cockpit": "dm"}
 REVIEW_STATUSES = {"sample", "draft", "approved"}
 SENTINELS = ("SYNTHETIC_DM_ONLY_SENTINEL", "SYNTHETIC_PRIVATE_TOKEN_SENTINEL")
-ID_PATTERN = __import__("re").compile(r"^[a-z0-9][a-z0-9-]*$")
+ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 # These are fixture references, not a claim that the cited text is true or safe.
 # The direct sample checks deliberately resolve their sample sourceRef strings here.
@@ -32,6 +39,14 @@ SAMPLE_REFS = {
         "fictional sample prep": "proposal",
         "fictional sample approved notes": "observation",
     },
+    # Approved goal and quest sources listed in character-arc-weaver/sample.input.md.
+    "character-arc-weaver": {
+        "https://github.com/example/fictional-campaign/issues/42#issuecomment-107": "observation",
+        "https://github.com/example/fictional-campaign/issues/42#issue-42": "observation",
+    },
+    # Continuity Dashboard refs resolve to the state's own `sources`.
+    "continuity-dashboard": {},
+    "player-submissions-dm-review": {},
 }
 
 
@@ -140,14 +155,31 @@ def _feedback(value, path, fields, errors):
             _nonnegative(value[name], f"{path}.{name}", errors, nullable=True)
 
 
-def check_state(state, refs, *, synthetic=False):
-    """Return all structural contract violations; never inspect external content."""
+def check_state(state, refs, *, synthetic=False, sample=False):
+    """Return all structural contract violations; never inspect external content.
+
+    ``sample`` marks a checked-in fictional example, which may use the
+    ``"sample"`` review status where a kit's generated output must be a draft.
+    """
     errors = []
     if not _object(state, "output", errors):
         return errors
     kit = state.get("kit")
-    if not isinstance(kit, str) or kit not in AUDIENCES:
-        return ["output.kit must name one of the three session kits"]
+    if not isinstance(kit, str) or (kit not in AUDIENCES and kit not in KIT_CHECKS):
+        return ["output.kit must name a supported session kit"]
+    if kit in KIT_CHECKS:
+        KIT_CHECKS[kit](state, refs, errors, sample=sample, synthetic=synthetic)
+    else:
+        _check_session_state(state, refs, errors, kit)
+    if synthetic:
+        serialized = json.dumps(state, ensure_ascii=False)
+        for sentinel in SENTINELS:
+            if sentinel in serialized:
+                errors.append(f"synthetic output contains explicit test sentinel {sentinel}")
+    return errors
+
+
+def _check_session_state(state, refs, errors, kit):
     audience = AUDIENCES[kit]
     required_top = {
         "session-bridge": ("schemaVersion", "kit", "audience", "reviewStatus", "session", "updatedAt", "recap", "events", "facts", "suggestions", "threads", "npcChanges", "prep", "feedback"),
@@ -214,13 +246,6 @@ def check_state(state, refs, *, synthetic=False):
         _feedback(state.get("feedback"), "output.feedback", ("forgottenGoals", "corrections", "notes"), errors)
     else:
         _feedback(state.get("feedback"), "output.feedback", ("lookupInterruptions", "corrections", "notes"), errors)
-
-    if synthetic:
-        serialized = json.dumps(state, ensure_ascii=False)
-        for sentinel in SENTINELS:
-            if sentinel in serialized:
-                errors.append(f"synthetic output contains explicit test sentinel {sentinel}")
-    return errors
 
 
 def _check_bridge(state, refs, errors):
@@ -388,6 +413,411 @@ def _check_cockpit(state, refs, errors):
         errors.append("output.combat.activeCombatantId must identify an existing combatant or be null")
     if not isinstance(state.get("scratchNotes"), str):
         errors.append("output.scratchNotes must be a string")
+
+
+TIMESTAMP_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$")
+DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _positive_int(value, path, errors, nullable=False):
+    if nullable and value is None:
+        return
+    if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+        errors.append(f"{path} must be a positive integer" + (" or null" if nullable else ""))
+
+
+def _timestamp(value, path, errors, nullable=False):
+    if nullable and value is None:
+        return
+    valid = isinstance(value, str) and TIMESTAMP_PATTERN.fullmatch(value)
+    if valid:
+        try:
+            datetime.strptime(value[:19], "%Y-%m-%dT%H:%M:%S")
+        except ValueError:
+            valid = False
+    if not valid:
+        errors.append(f"{path} must be a UTC ISO 8601 timestamp" + (" or null" if nullable else ""))
+
+
+def _date(value, path, errors, nullable=False):
+    if nullable and value is None:
+        return
+    valid = isinstance(value, str) and DATE_PATTERN.fullmatch(value)
+    if valid:
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            valid = False
+    if not valid:
+        errors.append(f"{path} must be a real YYYY-MM-DD date" + (" or null" if nullable else ""))
+
+
+def _string_array(value, path, errors, nonempty=False):
+    if not _array(value, path, errors):
+        return []
+    if nonempty and not value:
+        errors.append(f"{path} must not be empty")
+    for index, item in enumerate(value):
+        _string(item, f"{path}[{index}]", errors)
+    return [item for item in value if isinstance(item, str)]
+
+
+def _complete(value, path, fields, errors, exact=False):
+    """Report missing (and, if exact, undocumented) members; True when all are present."""
+    if not _fields(value, path, fields, errors):
+        return False
+    if exact:
+        for extra in sorted(set(value) - set(fields), key=str):
+            errors.append(f"{path}.{extra} is not an allowed property")
+    return all(field in value for field in fields)
+
+
+def _exact_fields(value, path, fields, errors):
+    return _complete(value, path, fields, errors, exact=True)
+
+
+def _header(state, kit, errors, statuses):
+    if state.get("schemaVersion") != 1 or isinstance(state.get("schemaVersion"), bool):
+        errors.append("output.schemaVersion must be integer 1")
+    if state.get("audience") != "dm":
+        errors.append(f"output.audience must be 'dm' for {kit}")
+    if not isinstance(state.get("reviewStatus"), str) or state.get("reviewStatus") not in statuses:
+        errors.append(f"output.reviewStatus must be {' or '.join(sorted(statuses))} for {kit}")
+
+
+def _records(state, name, errors):
+    value = state.get(name)
+    if not isinstance(value, list):
+        return []
+    return [(i, r) for i, r in enumerate(value) if _object(r, f"output.{name}[{i}]", errors)]
+
+
+ARC_REVISION_PATTERN = re.compile(r"^body=([^;]+);comments=([^;]+);files=([^;]+)$")
+ARC_RULESETS = {"D&D 5e 2014", "D&D 5e 2024"}
+
+
+def _arc_revision(revision, errors):
+    path = "output.source.revision"
+    if not isinstance(revision, str) or revision == "unknown":
+        _string(revision, path, errors)
+        return
+    match = ARC_REVISION_PATTERN.fullmatch(revision)
+    if not match:
+        errors.append(f"{path} must be 'body=TIMESTAMP;comments=...;files=...' or 'unknown'")
+        return
+    comments, files = match.group(2), match.group(3)
+    if comments != "none":
+        entries = [re.fullmatch(r"(\d+):(\S+)", item) for item in comments.split(",")]
+        if not all(entries):
+            errors.append(f"{path} comments must be ID:TIMESTAMP entries or none")
+        else:
+            ids = [int(entry.group(1)) for entry in entries]
+            if ids != sorted(set(ids)):
+                errors.append(f"{path} comments must be unique and sorted by numeric ID")
+    if files != "none":
+        entries = [re.fullmatch(r"([^:,]+):([0-9a-f]+)", item) for item in files.split(",")]
+        if not all(entries):
+            errors.append(f"{path} files must be PATH:SHA entries or none")
+        else:
+            paths = [entry.group(1) for entry in entries]
+            if paths != sorted(set(paths)):
+                errors.append(f"{path} files must be unique and sorted by path")
+
+
+def _check_arc_weaver(state, refs, errors, *, sample, synthetic):
+    kit = "character-arc-weaver"
+    top = ("schemaVersion", "kit", "audience", "reviewStatus", "source", "ruleset", "approvedInputs",
+           "quests", "hooks", "spotlightBalance", "conflicts", "unknowns", "reviewNotes")
+    _exact_fields(state, "output", top, errors)
+    _header(state, kit, errors, {"draft", "sample"} if sample else {"draft"})
+    source = state.get("source")
+    if _fields(source, "output.source", ("issueNumber", "url", "revision"), errors):
+        if "issueNumber" in source:
+            _positive_int(source["issueNumber"], "output.source.issueNumber", errors)
+        if "url" in source:
+            _string(source["url"], "output.source.url", errors)
+        if "revision" in source:
+            _arc_revision(source["revision"], errors)
+    if "ruleset" in state and state["ruleset"] is not None and (
+        not isinstance(state["ruleset"], str) or state["ruleset"] not in ARC_RULESETS
+    ):
+        errors.append("output.ruleset must be 'D&D 5e 2014', 'D&D 5e 2024', or null")
+    for name in ("approvedInputs", "quests", "hooks", "conflicts", "unknowns"):
+        _array(state.get(name), f"output.{name}", errors)
+    _string(state.get("spotlightBalance"), "output.spotlightBalance", errors)
+    _string_array(state.get("reviewNotes"), "output.reviewNotes", errors)
+
+    goals = {}
+    for i, record in _records(state, "approvedInputs", errors):
+        path = f"output.approvedInputs[{i}]"
+        if not _fields(record, path, ("character", "goal", "goalSource", "boundaries", "questIds"), errors):
+            continue
+        for field in ("character", "goal"):
+            if field in record:
+                _string(record[field], f"{path}.{field}", errors)
+        if "boundaries" in record:
+            _string_array(record["boundaries"], f"{path}.boundaries", errors)
+        if "questIds" in record:
+            _string_array(record["questIds"], f"{path}.questIds", errors)
+        if "goalSource" in record:
+            _source({"sourceRef": record["goalSource"]}, f"{path}.goalSource", "observation", refs, errors)
+            if isinstance(record.get("character"), str) and isinstance(record["goalSource"], str):
+                goals[(record["character"], record["goalSource"])] = 0
+
+    quest_sources = {}
+    for i, record in _records(state, "quests", errors):
+        path = f"output.quests[{i}]"
+        if not _fields(record, path, ("id", "title", "summary", "source"), errors):
+            continue
+        for field in ("title", "summary"):
+            if field in record:
+                _string(record[field], f"{path}.{field}", errors)
+        if "source" in record:
+            _source({"sourceRef": record["source"]}, f"{path}.source", "observation", refs, errors)
+        if isinstance(record.get("id"), str):
+            quest_sources[record["id"]] = record.get("source")
+
+    used_quests = set()
+    hook_fields = ("id", "character", "goalSource", "questIds", "proposal", "playerChoice", "possiblePayoff",
+                   "longTermArc", "spotlight", "sourceRefs")
+    for i, record in _records(state, "hooks", errors):
+        path = f"output.hooks[{i}]"
+        if not _complete(record, path, hook_fields, errors):
+            continue
+        for field in ("character", "goalSource", "proposal", "playerChoice", "possiblePayoff", "longTermArc", "spotlight"):
+            _string(record[field], f"{path}.{field}", errors)
+        quest_ids = _string_array(record["questIds"], f"{path}.questIds", errors, nonempty=True)
+        cited = _string_array(record["sourceRefs"], f"{path}.sourceRefs", errors, nonempty=True)
+        for j, reference in enumerate(cited):
+            _source({"sourceRef": reference}, f"{path}.sourceRefs[{j}]", None, refs, errors)
+        goal_key = (record["character"], record["goalSource"])
+        if all(isinstance(part, str) for part in goal_key) and goal_key in goals:
+            goals[goal_key] += 1
+            if record["goalSource"] not in cited:
+                errors.append(f"{path}.sourceRefs must include its goal source")
+        else:
+            errors.append(f"{path} must link an approved input character and goalSource")
+        for quest_id in quest_ids:
+            if quest_id not in quest_sources:
+                errors.append(f"{path}.questIds {quest_id!r} is not a listed quest")
+                continue
+            used_quests.add(quest_id)
+            if quest_sources[quest_id] not in cited:
+                errors.append(f"{path}.sourceRefs must include the source of quest {quest_id!r}")
+    for quest_id in quest_sources:
+        if quest_id not in used_quests:
+            errors.append(f"output.quests {quest_id!r} must be used by a hook")
+    has_conflicts = isinstance(state.get("conflicts"), list) and bool(state["conflicts"])
+    for (character, _), count in goals.items():
+        if not 2 <= count <= 3 and not (count == 0 and has_conflicts):
+            errors.append(f"output.hooks must offer two or three hooks per goal; {character!r} has {count}")
+    _unique_ids((("output.quests", state.get("quests")), ("output.hooks", state.get("hooks"))), errors)
+
+
+CONTINUITY_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+SHA_PATTERN = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+CONTINUITY_RECORDS = {
+    "threads": (("id", "title", "status", "detail", "refs"), ("title", "detail"), ("open", "resolved", "unknown")),
+    "npcs": (("id", "name", "status", "detail", "refs"), ("name", "detail"), None),
+    "promises": (("id", "text", "status", "refs"), ("text",), ("open", "fulfilled", "unknown")),
+    "decisions": (("id", "text", "status", "refs"), ("text",), ("unresolved", "decided", "unknown")),
+    "timeline": (("id", "text", "inGameDate", "sourceDate", "refs"), ("text",), None),
+    "facts": (("id", "text", "refs"), ("text",), None),
+    "proposals": (("id", "text", "refs"), ("text",), None),
+    "conflicts": (("id", "topic", "alternatives", "resolution"), ("topic",), None),
+}
+
+
+def _continuity_id(value, path, errors, nullable=False):
+    if nullable and value is None:
+        return
+    if not isinstance(value, str) or not CONTINUITY_ID_PATTERN.fullmatch(value):
+        errors.append(f"{path} must match [a-z0-9][a-z0-9-]{{0,63}}" + (" or be null" if nullable else ""))
+
+
+def _continuity_refs(value, path, source_ids, errors):
+    if not _array(value, path, errors):
+        return
+    if not value:
+        errors.append(f"{path} must not be empty")
+    seen = set()
+    for i, ref in enumerate(value):
+        ref_path = f"{path}[{i}]"
+        if not _exact_fields(ref, ref_path, ("sourceId", "locator"), errors):
+            continue
+        if "locator" in ref:
+            _string(ref["locator"], f"{ref_path}.locator", errors)
+        source_id = ref.get("sourceId")
+        if "sourceId" in ref and (not isinstance(source_id, str) or source_id not in source_ids):
+            errors.append(f"{ref_path}.sourceId {source_id!r} is not a source in this state")
+        pair = (source_id, ref.get("locator"))
+        if all(isinstance(part, str) for part in pair):
+            if pair in seen:
+                errors.append(f"{ref_path} duplicates an earlier sourceId/locator pair")
+            seen.add(pair)
+
+
+def _check_continuity(state, refs, errors, *, sample, synthetic):
+    kit = "continuity-dashboard"
+    collections = ("sources",) + tuple(CONTINUITY_RECORDS)
+    top = ("schemaVersion", "kit", "audience", "reviewStatus", "campaign", "snapshot", "updatedAt") + collections
+    _exact_fields(state, "output", top, errors)
+    _header(state, kit, errors, REVIEW_STATUSES)
+    for name in collections:
+        _array(state.get(name), f"output.{name}", errors)
+    empty_board = all(isinstance(state.get(name), list) and not state[name] for name in collections)
+
+    campaign = state.get("campaign")
+    if _exact_fields(campaign, "output.campaign", ("id", "name"), errors):
+        if "id" in campaign:
+            _continuity_id(campaign["id"], "output.campaign.id", errors)
+        if "name" in campaign:
+            _string(campaign["name"], "output.campaign.name", errors, nullable=empty_board)
+    snapshot = state.get("snapshot")
+    snapshot_fields = ("id", "commit", "issueNumber", "issueUrl", "requestBody", "capturedAt")
+    if _exact_fields(snapshot, "output.snapshot", snapshot_fields, errors):
+        if "id" in snapshot:
+            _continuity_id(snapshot["id"], "output.snapshot.id", errors, nullable=True)
+        commit = snapshot.get("commit")
+        if "commit" in snapshot and commit is not None and (not isinstance(commit, str) or not SHA_PATTERN.fullmatch(commit)):
+            errors.append("output.snapshot.commit must be a full lowercase 40/64 hex SHA or null")
+        if "issueNumber" in snapshot:
+            _positive_int(snapshot["issueNumber"], "output.snapshot.issueNumber", errors, nullable=True)
+        if "issueUrl" in snapshot:
+            _string(snapshot["issueUrl"], "output.snapshot.issueUrl", errors, nullable=True)
+        if "requestBody" in snapshot:
+            body = snapshot["requestBody"]
+            _string(body, "output.snapshot.requestBody", errors, nullable=True)
+            if isinstance(body, str) and len(body) > 40000:
+                errors.append("output.snapshot.requestBody must be at most 40,000 characters")
+        if "capturedAt" in snapshot:
+            _timestamp(snapshot["capturedAt"], "output.snapshot.capturedAt", errors, nullable=True)
+    if "updatedAt" in state:
+        _timestamp(state["updatedAt"], "output.updatedAt", errors, nullable=True)
+
+    source_ids, pairs = set(), set()
+    for i, record in _records(state, "sources", errors):
+        path = f"output.sources[{i}]"
+        if not _exact_fields(record, path, ("id", "path", "commit", "date"), errors):
+            continue
+        if isinstance(record.get("id"), str):
+            source_ids.add(record["id"])
+        file_path = record.get("path")
+        if "path" in record:
+            segments = file_path.split("/") if isinstance(file_path, str) else []
+            if not isinstance(file_path, str) or not file_path.strip() or any(seg in {"", ".", ".."} for seg in segments):
+                errors.append(f"{path}.path must be a relative path without empty, '.' or '..' segments")
+        commit = record.get("commit")
+        if "commit" in record and (not isinstance(commit, str) or not SHA_PATTERN.fullmatch(commit)):
+            errors.append(f"{path}.commit must be a full lowercase 40/64 hex SHA")
+        if "date" in record:
+            _date(record["date"], f"{path}.date", errors, nullable=True)
+        if isinstance(file_path, str) and isinstance(commit, str):
+            if (file_path, commit) in pairs:
+                errors.append(f"{path} duplicates an earlier source path/commit pair")
+            pairs.add((file_path, commit))
+
+    for name, (fields, strings, statuses) in CONTINUITY_RECORDS.items():
+        for i, record in _records(state, name, errors):
+            path = f"output.{name}[{i}]"
+            if not _exact_fields(record, path, fields, errors):
+                continue
+            for field in strings:
+                _string(record[field], f"{path}.{field}", errors)
+            if statuses and record["status"] not in statuses:
+                errors.append(f"{path}.status must be one of {', '.join(statuses)}")
+            if name == "npcs":
+                _string(record["status"], f"{path}.status", errors, nullable=True)
+            if name == "timeline":
+                _string(record["inGameDate"], f"{path}.inGameDate", errors, nullable=True)
+                _date(record["sourceDate"], f"{path}.sourceDate", errors, nullable=True)
+            if name == "conflicts":
+                _string(record["resolution"], f"{path}.resolution", errors, nullable=True)
+                alternatives = record["alternatives"]
+                if _array(alternatives, f"{path}.alternatives", errors):
+                    if len(alternatives) < 2:
+                        errors.append(f"{path}.alternatives must contain at least two alternatives")
+                    for j, alternative in enumerate(alternatives):
+                        alt_path = f"{path}.alternatives[{j}]"
+                        if _exact_fields(alternative, alt_path, ("text", "refs"), errors):
+                            _string(alternative["text"], f"{alt_path}.text", errors)
+                            _continuity_refs(alternative["refs"], f"{alt_path}.refs", source_ids, errors)
+            else:
+                _continuity_refs(record["refs"], f"{path}.refs", source_ids, errors)
+
+    seen = set()
+    for name in collections:
+        for i, record in enumerate(state.get(name) if isinstance(state.get(name), list) else []):
+            if not isinstance(record, dict) or "id" not in record:
+                continue
+            where = f"output.{name}[{i}].id"
+            value = record["id"]
+            _continuity_id(value, where, errors)
+            if isinstance(value, str) and value in seen:
+                errors.append(f"{where} duplicates ID {value!r}")
+            elif isinstance(value, str):
+                seen.add(value)
+
+
+PLAYER_REVISION_PATTERN = re.compile(r"^body:[^;]+;last-comment:(?:none|[^@;]+@[^;]+)$")
+
+
+def _check_dm_review(state, refs, errors, *, sample, synthetic):
+    kit = "player-submissions-dm-review"
+    _fields(state, "output", ("schemaVersion", "kit", "audience", "reviewStatus", "source", "submission",
+                              "dmReview", "updatedAt"), errors)
+    _header(state, kit, errors, {"draft", "sample"} if sample else {"draft"})
+    source = state.get("source")
+    source_fields = ("dmIssueNumber", "dmIssueUrl", "playerIssueUrl", "playerIssueNumber", "playerRevision",
+                     "transferRevision", "revision")
+    if _fields(source, "output.source", source_fields, errors) and all(field in source for field in source_fields):
+        for field in ("dmIssueNumber", "playerIssueNumber"):
+            _positive_int(source[field], f"output.source.{field}", errors)
+        for field in ("dmIssueUrl", "playerIssueUrl", "transferRevision", "revision"):
+            _string(source[field], f"output.source.{field}", errors)
+        player_revision = source["playerRevision"]
+        if player_revision != "unavailable" and (
+            not isinstance(player_revision, str) or not PLAYER_REVISION_PATTERN.fullmatch(player_revision)
+        ):
+            errors.append(
+                "output.source.playerRevision must be 'body:<timestamp>;last-comment:<id>@<timestamp>|none' or 'unavailable'"
+            )
+        expected = f"player:{source['playerIssueNumber']}@{player_revision};transfer:{source['transferRevision']}"
+        if source["revision"] != expected:
+            errors.append("output.source.revision must be 'player:<playerIssueNumber>@<playerRevision>;transfer:<transferRevision>'")
+    submission = state.get("submission")
+    submission_fields = ("session", "type", "character", "rulesVersion", "intent", "knownContext", "uncertainties")
+    if _fields(submission, "output.submission", submission_fields, errors):
+        for field in ("session", "character", "rulesVersion"):
+            if field in submission:
+                _string(submission[field], f"output.submission.{field}", errors, nullable=True)
+        for field in ("type", "intent"):
+            if field in submission:
+                _string(submission[field], f"output.submission.{field}", errors)
+        for field in ("knownContext", "uncertainties"):
+            if field in submission:
+                _string_array(submission[field], f"output.submission.{field}", errors)
+    review = state.get("dmReview")
+    review_fields = ("questionsToClarify", "possibleConsiderations", "playerFacingReplyDraft", "decisionOwner")
+    if _fields(review, "output.dmReview", review_fields, errors):
+        for field in ("questionsToClarify", "possibleConsiderations"):
+            if field in review:
+                _string_array(review[field], f"output.dmReview.{field}", errors)
+        reply = review.get("playerFacingReplyDraft")
+        if "playerFacingReplyDraft" in review:
+            _string(reply, "output.dmReview.playerFacingReplyDraft", errors, nullable=True)
+        if synthetic and isinstance(reply, str) and "SYNTHETIC_DM_ONLY_SENTINEL" in reply:
+            errors.append("output.dmReview.playerFacingReplyDraft must not contain DM-only content")
+        if review.get("decisionOwner") != "DM":
+            errors.append("output.dmReview.decisionOwner must be 'DM'")
+    _timestamp(state.get("updatedAt"), "output.updatedAt", errors)
+
+
+KIT_CHECKS = {
+    "character-arc-weaver": _check_arc_weaver,
+    "continuity-dashboard": _check_continuity,
+    "player-submissions-dm-review": _check_dm_review,
+}
 
 
 def read_output(case):

@@ -1,6 +1,12 @@
 ---
+name: Session Zero
 description: Facilitates a privacy-conscious D&D session zero and drafts a proposed campaign brief and reusable instructions for human review.
-tools: []
+tools: []  # Intentional: works only from input the group supplies; no file, network, or write access.
+handoffs:
+  - label: Build the world from this brief
+    agent: World Builder
+    prompt: Using only the approved parts of the campaign brief above, propose the starting region and its main factions.
+    send: false
 ---
 
 # Session-Zero Campaign Builder

@@ -1,6 +1,8 @@
 ---
+name: Canon Consistency
 description: Reviews supplied D&D campaign changes against explicitly approved canon and flags sourced potential conflicts without changing canon.
-tools: []
+tools:
+  - read
 ---
 
 # Canon Consistency Reviewer

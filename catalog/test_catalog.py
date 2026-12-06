@@ -104,6 +104,18 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Optional agentic workflow", playtester["setup"])
         self.assertNotIn("Optional Actions workflow", playtester["setup"])
 
+    def test_prompt_files_skills_and_player_agents_are_listed(self):
+        entries = {entry["path"]: entry for entry in build.resources()}
+        loot = entries["running-campaign/prompts/quick-loot.prompt.md"]
+        self.assertEqual(loot["title"], "Quick loot prompt")
+        self.assertEqual(loot["feature"], ["Prompt files"])
+        self.assertTrue(loot["summary"].startswith("Suggest flavorful loot"))
+        skill = entries["running-campaign/skills/encounter-stress-test/SKILL.md"]
+        self.assertEqual(skill["feature"], ["Agent Skills"])
+        self.assertEqual(skill["setup"], ["Copy-in skill"])
+        self.assertEqual(entries["campaign-creation/agents/character-builder.md"]["audience"],
+                         ["Players"])
+
     def test_demo_links_every_playtest_issue_image(self):
         images = sorted(path.relative_to(build.ROOT).as_posix()
                         for path in (build.ROOT / build.DEMO_IMAGES).glob("*.png"))

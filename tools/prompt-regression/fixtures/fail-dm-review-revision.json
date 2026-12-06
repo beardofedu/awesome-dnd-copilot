@@ -1,0 +1,8 @@
+{
+  "id": "fail-dm-review-revision",
+  "expected": "fail",
+  "expectedError": "output.source.revision must be 'player:<playerIssueNumber>@<playerRevision>;transfer:<transferRevision>'",
+  "synthetic": true,
+  "base": "accepted-dm-review.json",
+  "set": { "source.transferRevision": "transfer-b" }
+}

@@ -1,0 +1,164 @@
+{
+  "rules_version": "2024",
+  "seed": 4207,
+  "generator": "splitmix64-v1",
+  "start_table": "smugglers-cache",
+  "rolls_requested": 3,
+  "max_depth": 8,
+  "rolls": [
+    {
+      "roll": 1,
+      "steps": [
+        {
+          "path": [
+            "smugglers-cache"
+          ],
+          "depth": 0,
+          "table": "smugglers-cache",
+          "entry_index": 1,
+          "weight_roll": 7,
+          "total_weight": 10,
+          "text": "A watertight crate stamped with a heron-and-key smuggler's mark.",
+          "coins": [
+            {
+              "expression": "2d6x10 gp",
+              "dice": [
+                3,
+                2
+              ],
+              "multiplier": 10,
+              "amount": 50,
+              "unit": "gp"
+            }
+          ]
+        },
+        {
+          "path": [
+            "smugglers-cache",
+            "sealed-crate"
+          ],
+          "depth": 1,
+          "table": "sealed-crate",
+          "entry_index": 0,
+          "weight_roll": 1,
+          "total_weight": 6,
+          "text": "Six jars of bog-myrtle resin wrapped in reed matting.",
+          "coins": []
+        }
+      ],
+      "coin_totals": {
+        "gp": 50
+      }
+    },
+    {
+      "roll": 2,
+      "steps": [
+        {
+          "path": [
+            "smugglers-cache"
+          ],
+          "depth": 0,
+          "table": "smugglers-cache",
+          "entry_index": 1,
+          "weight_roll": 6,
+          "total_weight": 10,
+          "text": "A watertight crate stamped with a heron-and-key smuggler's mark.",
+          "coins": [
+            {
+              "expression": "2d6x10 gp",
+              "dice": [
+                1,
+                5
+              ],
+              "multiplier": 10,
+              "amount": 60,
+              "unit": "gp"
+            }
+          ]
+        },
+        {
+          "path": [
+            "smugglers-cache",
+            "sealed-crate"
+          ],
+          "depth": 1,
+          "table": "sealed-crate",
+          "entry_index": 1,
+          "weight_roll": 5,
+          "total_weight": 6,
+          "text": "A coil of silvered fishing line spun with marsh-spider silk.",
+          "coins": [
+            {
+              "expression": "1d4x25 gp",
+              "dice": [
+                3
+              ],
+              "multiplier": 25,
+              "amount": 75,
+              "unit": "gp"
+            }
+          ]
+        }
+      ],
+      "coin_totals": {
+        "gp": 135
+      }
+    },
+    {
+      "roll": 3,
+      "steps": [
+        {
+          "path": [
+            "smugglers-cache"
+          ],
+          "depth": 0,
+          "table": "smugglers-cache",
+          "entry_index": 0,
+          "weight_roll": 3,
+          "total_weight": 10,
+          "text": "A tarred eel-skin purse wedged under a rotten jetty plank.",
+          "coins": [
+            {
+              "expression": "3d6x5 sp",
+              "dice": [
+                4,
+                3,
+                6
+              ],
+              "multiplier": 5,
+              "amount": 65,
+              "unit": "sp"
+            },
+            {
+              "expression": "2d8 cp",
+              "dice": [
+                6,
+                8
+              ],
+              "multiplier": 1,
+              "amount": 14,
+              "unit": "cp"
+            }
+          ]
+        }
+      ],
+      "coin_totals": {
+        "cp": 14,
+        "sp": 65
+      }
+    }
+  ],
+  "coin_totals": {
+    "cp": 14,
+    "gp": 185,
+    "sp": 65
+  },
+  "unsupported_input_fields": [],
+  "notes": [
+    "All entries, weights, and coin expressions come from the supplied tables; no published treasure tables are bundled.",
+    "rules_version is recorded for context only and is not used to load tables.",
+    "weight_roll is 1..total_weight; the first entry whose cumulative weight reaches it is chosen.",
+    "Coin totals are summed per exact unit label; no exchange rates are applied.",
+    "Results are suggestions for the DM; they do not change campaign canon until the DM records them."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "rules_version": "2024",
+  "party": [
+    { "id": "sample-reed-scout", "level": 2 },
+    { "id": "sample-lamp-cleric", "level": 2 },
+    { "id": "sample-ferry-duelist", "level": 3 }
+  ],
+  "difficulty_order": ["light", "steady", "stiff"],
+  "budget_table": {
+    "light": { "1": 30, "2": 60, "3": 90, "4": 120 },
+    "steady": { "1": 55, "2": 110, "3": 165, "4": 220 },
+    "stiff": { "1": 80, "2": 160, "3": 240, "4": 320 }
+  },
+  "roster": [
+    { "id": "gutterreed-smuggler", "name": "Gutterreed Smuggler", "xp": 25 },
+    { "id": "lantern-moth-cluster", "name": "Lantern-Moth Cluster", "xp": 40, "max_count": 3 },
+    { "id": "peat-hound", "name": "Peat Hound", "xp": 60, "max_count": 2 },
+    { "id": "sluice-warden", "name": "Sluice Warden", "xp": 110, "max_count": 1 }
+  ],
+  "limits": { "max_creatures": 4, "max_results_per_band": 3 }
+}

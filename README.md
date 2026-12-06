@@ -99,6 +99,8 @@ overwrite existing files and keeps workflows inactive.
 | One `<phase>/copilot-instructions.md` | `.github/copilot-instructions.md` in a DM workspace | Copilot reads repository instructions |
 | Selected `<phase>/agents/*.md` | `.github/agents/` | Select the custom agent in a supported Copilot surface |
 | Selected `<phase>/session-kits/<kit>/` | `.github/session-kits/<kit>/` | Follow that kit's README; copying alone activates nothing |
+| Selected `<phase>/prompts/*.prompt.md` | `.github/prompts/` | Run the prompt by name (for example `/quick-loot`) in VS Code chat |
+| Selected `<phase>/skills/<skill>/` | `.github/skills/<skill>/` | Copilot loads the skill when a request matches its description |
 | DM or player workspace template contents | Repository root, preserving nested paths | Manual editing; no service activation |
 | Player-site `docs/` | Player repository's `docs/` | Explicitly configure Pages after public-content review |
 | Player-site `customize.prompt.md` | `.github/prompts/customize-campaign-site.prompt.md` | Explicitly request customization; it does not publish |
@@ -138,6 +140,78 @@ cp campaign-creation/agents/world-builder.md /path/to/your-repo/.github/agents/
 | Campaign creation | [World Builder](./campaign-creation/agents/world-builder.md), [NPC Creator](./campaign-creation/agents/npc-creator.md), [Adventure Designer](./campaign-creation/agents/adventure-designer.md), [Adventure Playtester](./campaign-creation/agents/adventure-playtester.md), [Session Zero](./campaign-creation/agents/session-zero.md) |
 | Campaign maintenance | [Lore Keeper](./campaign-maintenance/agents/lore-keeper.md), [Session Notes](./campaign-maintenance/agents/session-notes.md), [Campaign Tracker](./campaign-maintenance/agents/campaign-tracker.md), [Notes Analysis](./campaign-maintenance/agents/notes-analysis.md), [Canon Consistency](./campaign-maintenance/agents/canon-consistency.md), [Character Arc Weaver](./campaign-maintenance/agents/character-arc-weaver.md), [Campaign Playtester](./campaign-maintenance/agents/campaign-playtester.md) |
 | Running a campaign | [Dungeon Master](./running-campaign/agents/dungeon-master.md), [NPC Voice](./running-campaign/agents/npc-voice.md), [Encounter Improv](./running-campaign/agents/encounter-improv.md) |
+| For players | [Character Builder](./campaign-creation/agents/character-builder.md), [Level-up Advisor](./campaign-maintenance/agents/level-up-advisor.md) |
+
+Every agent declares exactly the tools it needs, such as `read`, `search`,
+`edit`, or specific GitHub MCP tools like `github/issue_read`. Session Zero
+deliberately has no tools; it works only from what the group supplies.
+Campaign Playtester can file issues, so Copilot runs it only when you select
+it.
+
+#### Agent handoffs
+
+In VS Code's Local agent harness, several agents offer **handoff** buttons that
+carry the conversation to the next agent with a pre-filled prompt you review
+before sending:
+
+- World Builder → NPC Creator or Adventure Designer
+- NPC Creator → NPC Voice or Canon Consistency
+- Adventure Designer → Adventure Playtester or Canon Consistency
+- Session Notes → Campaign Tracker or Lore Keeper
+- Notes Analysis → Campaign Tracker or Lore Keeper
+- Character Builder → Level-up Advisor
+
+Other Copilot surfaces ignore the `handoffs` setting, so the agents still work
+there; switch agents yourself. Install both agents in a pair for its handoff to
+appear.
+
+### Prompt files (`prompts/*.prompt.md`)
+
+Prompt files are reusable, single-task chat commands. Copy them to
+`.github/prompts/` and run them by name in VS Code chat, for example
+`/quick-loot`. Each one asks for its inputs.
+
+| Phase | Prompt files |
+|---|---|
+| Campaign creation | [One-shot outline](./campaign-creation/prompts/one-shot-outline.prompt.md), [Quick NPC](./campaign-creation/prompts/npc-quick.prompt.md) |
+| Campaign maintenance | [Session recap](./campaign-maintenance/prompts/session-recap.prompt.md) |
+| Running a campaign | [Quick loot](./running-campaign/prompts/quick-loot.prompt.md), [Tavern or shop](./running-campaign/prompts/tavern-or-shop.prompt.md), [Scene description](./running-campaign/prompts/scene-description.prompt.md) |
+
+Prompt files that name an agent (for example `agent: NPC Creator`) need that
+agent installed too.
+
+### Agent Skills (`skills/<skill>/`)
+
+Skills package instructions and scripts that Copilot loads when a request
+matches. Copy a whole skill folder to `.github/skills/<skill>/`. Scripts use
+only the Python standard library and bundle no published rules tables.
+
+| Skill | What it does |
+|---|---|
+| [srd-lookup](./running-campaign/skills/srd-lookup/) | Looks up SRD 5.1 (2014) or SRD 5.2 (2024) rules text through the Open5e API, with attribution |
+| [encounter-budget](./running-campaign/skills/encounter-budget/) | Lists creature combinations from your roster that fit your own XP budget table |
+| [treasure-generator](./running-campaign/skills/treasure-generator/) | Rolls reproducible loot from your own weighted treasure tables |
+| [encounter-stress-test](./running-campaign/skills/encounter-stress-test/) | Runs the Encounter Stress Tester kit's arithmetic; requires that kit |
+| [canon-check](./campaign-maintenance/skills/canon-check/) | Validates `canon/facts.json` with the Canon Consistency kit; requires that kit |
+| [campaign-health-check](./campaign-maintenance/skills/campaign-health-check/) | Runs the Campaign Health kit's report; requires that kit |
+| [player-safe-export-check](./campaign-maintenance/skills/player-safe-export-check/) | Verifies a player export with the Player-safe Release kit; requires that kit |
+
+The installer adds prompt files and skills with `--prompt` and `--skill`, and
+refuses to install a skill whose required kit isn't selected or already
+installed:
+
+```bash
+python3 tools/campaign-starter/install.py /path/to/campaign --profile running-campaign \
+  --prompt running-campaign/quick-loot.prompt.md \
+  --skill running-campaign/srd-lookup
+```
+
+### Rules edition
+
+Record "D&D 5e 2014" or "D&D 5e 2024" on the **Ruleset and edition** line of
+your workspace's `campaign.md`. The instruction profiles and agents read it and
+ask when it's missing instead of mixing editions. The `srd-lookup` skill takes
+the same edition.
 
 ### Session note import workflows
 
@@ -155,6 +229,7 @@ awesome-dnd-copilot-/
 ├── campaign-creation/
 │   ├── copilot-instructions.md
 │   ├── agents/
+│   ├── prompts/
 │   ├── session-kits/
 │   └── templates/
 │       ├── campaign-starter/     # Private DM workspace
@@ -164,12 +239,17 @@ awesome-dnd-copilot-/
 │   ├── copilot-instructions.md
 │   ├── agents/
 │   ├── actions/session-note-importers/
-│   └── session-kits/
+│   ├── prompts/
+│   ├── session-kits/
+│   └── skills/
 ├── running-campaign/
 │   ├── copilot-instructions.md
 │   ├── agents/
-│   └── session-kits/
+│   ├── prompts/
+│   ├── session-kits/
+│   └── skills/
 ├── tools/
+│   ├── agent-lint/               # Agent, prompt-file, and skill checks
 │   ├── campaign-starter/         # Selective installer and scaffold checks
 │   └── prompt-regression/        # Deterministic output-contract checks
 └── session-kits.md               # Complete kit catalog and Canvas setup
@@ -178,9 +258,9 @@ awesome-dnd-copilot-/
 ## Deterministic checks
 
 The [library CI workflow](./.github/workflows/prompt-regression.yml) runs the
-installer and website checks, prompt contracts, note-importer tests, campaign
-health checks, canon checks, faction clocks, player-export validation, and
-encounter tests. Importer tests use mocked providers, not live credentials.
+installer and website checks, prompt contracts, a lint for agents, prompt
+files, and skills, note-importer tests, campaign health checks, canon checks,
+faction clocks, player-export validation, encounter tests, and skill tests. Importer tests use mocked providers, not live credentials.
 Use the focused commands in each resource's README for local development.
 Static checks do not prove prompt quality, factual accuracy, or spoiler safety.
 
