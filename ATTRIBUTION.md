@@ -28,3 +28,11 @@ third-party material.
 Examples and sample campaign details are fictional. Contributors should not
 include real campaign secrets, personal information, credentials, or private
 content from players.
+
+## Third-party software
+
+The resource catalog site vendors a trimmed build of
+[Primer CSS](https://github.com/primer/css) and
+[Primer Primitives](https://github.com/primer/primitives), © GitHub Inc.,
+used under the MIT License. See
+[`catalog/vendor/PRIMER-LICENSE.txt`](./catalog/vendor/PRIMER-LICENSE.txt).
