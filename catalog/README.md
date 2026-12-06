@@ -60,6 +60,9 @@ the Primer tokens the catalog uses and fails if any token is undefined.
 The generator discovers all three phase profiles, their custom agents, and root session-kit READMEs. Titles and
 introductions come from the current source Markdown (agent summaries use their
 front-matter descriptions); setup and feature tags follow shipped kit files.
+A demo section above the filters links the Campaign Playtester issue images in
+`examples/first-campaign/campaign/playtest-issues/`, captioned from the demo
+report's issue titles. The build fails if an image is missing.
 `AUDIENCES` in `build.py` records non-DM and split-audience kits.
 `EXTRAS` includes the workspace/site templates, installer, note importers, and
 first-campaign walkthrough. Update these editorial classifications when a

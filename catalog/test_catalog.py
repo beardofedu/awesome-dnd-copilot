@@ -102,6 +102,21 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Optional agentic workflow", playtester["setup"])
         self.assertNotIn("Optional Actions workflow", playtester["setup"])
 
+    def test_demo_links_every_playtest_issue_image(self):
+        images = sorted(path.relative_to(build.ROOT).as_posix()
+                        for path in (build.ROOT / build.DEMO_IMAGES).glob("*.png"))
+        self.assertEqual(len(images), 11)
+        self.assertEqual(sorted(path for path, _ in build.demo_issues()), images)
+        page = Page(build.render())
+        prefix = "https://github.com/beardofedu/awesome-dnd-copilot/blob/main/"
+        links = {attrs["href"].removeprefix(prefix) for tag, attrs in page.tags
+                 if tag == "a" and attrs.get("href", "").endswith(".png")}
+        self.assertEqual(sorted(links), images)
+        demo_images = [attrs for tag, attrs in page.tags
+                       if tag == "img" and build.DEMO_IMAGES in attrs.get("src", "")]
+        self.assertEqual(len(demo_images), 1)
+        self.assertTrue(demo_images[0]["alt"])
+
     def test_source_extraction_handles_markdown_and_escapes_html(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -113,7 +128,8 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(title, "Example <tool>")
                 self.assertEqual(summary, "Use approved notes and files & review.")
                 entry = build.resource("source.md", ["Creation"], ["DM"], ["Copy"], ["Chat"])
-                with patch.object(build, "resources", return_value=[entry]):
+                with patch.object(build, "resources", return_value=[entry]), \
+                        patch.object(build, "render_demo", return_value=""):
                     rendered = build.render()
                     self.assertIn("Example &lt;tool&gt;", rendered)
                     self.assertNotIn("<tool>", rendered)

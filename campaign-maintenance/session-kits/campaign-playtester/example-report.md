@@ -19,6 +19,9 @@ How the demo was run:
 - **Filing:** the run stopped at the Phase 1 drafts, because the DM did not
   reply **file issues**. Nothing was filed in this public library repository.
 
+Images of each draft, rendered as they would appear on GitHub, are in
+[`examples/first-campaign/campaign/playtest-issues/`](../../../examples/first-campaign/campaign/README.md#playtest-issue-images).
+
 The drafts below show the parent issue and its ten sub-issues, rendered from
 the templates in [`review-contract.md`](review-contract.md). Issue numbers
 (#100–#110) are placeholders for the numbers GitHub assigns at filing.

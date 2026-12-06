@@ -15,7 +15,9 @@ instructions and the maintainer checklist.
   each with potential solutions. It works as a chat prompt, a custom agent,
   or an optional GitHub Agentic Workflow. A demo report shows a run on
   `examples/first-campaign`, which now includes a short, deliberately flawed
-  draft campaign.
+  draft campaign. Images of the draft issues are in
+  `examples/first-campaign/campaign/playtest-issues/` and linked from a demo
+  section on the catalog site.
 
 ## Unversioned baseline
 

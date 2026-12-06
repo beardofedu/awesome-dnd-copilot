@@ -47,6 +47,11 @@ EXTRAS = [
 ]
 
 
+REPO_URL = "https://github.com/beardofedu/awesome-dnd-copilot"
+DEMO_REPORT = "campaign-maintenance/session-kits/campaign-playtester/example-report.md"
+DEMO_IMAGES = "examples/first-campaign/campaign/playtest-issues"
+
+
 def plain(text):
     """Reduce the inline Markdown used in source introductions to plain text."""
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
@@ -111,6 +116,55 @@ def resources():
     return sorted(entries, key=lambda entry: (entry["phase"][0], entry["title"]))
 
 
+def demo_issues():
+    """Pair each demo issue image with its title from the demo report."""
+    report = (ROOT / DEMO_REPORT).read_text(encoding="utf-8")
+    parent = re.search(r"^\*\*Title:\*\* `\[playtest\] (.+)`$", report, re.MULTILINE)
+    if not parent:
+        raise ValueError(f"{DEMO_REPORT}: missing parent issue title")
+    issues = [(f"{DEMO_IMAGES}/parent-report.png", f"Parent report: {parent.group(1)}")]
+    for number, title in re.findall(r"^### #\d+ — `\[playtest\] PT-(\d+): (.+)`$",
+                                    report, re.MULTILINE):
+        issues.append((f"{DEMO_IMAGES}/pt-{number}.png", f"PT-{number}: {title}"))
+    for path, _ in issues:
+        if not (ROOT / path).is_file():
+            raise ValueError(f"missing demo issue image: {path}")
+    return issues
+
+
+def png_size(path):
+    header = (ROOT / path).read_bytes()[16:24]
+    return int.from_bytes(header[:4], "big"), int.from_bytes(header[4:], "big")
+
+
+def render_demo():
+    (parent_path, parent_title), *findings = demo_issues()
+    width, height = png_size(parent_path)
+    blob = f"{REPO_URL}/blob/main/"
+    items = "".join(
+        f'<li><a href="{blob}{html.escape(path, quote=True)}">{html.escape(title)}</a></li>'
+        for path, title in findings
+    )
+    return (
+        '<section class="panel demo" aria-labelledby="demo-heading">\n'
+        '  <h2 id="demo-heading">Demo: playtest issues for the first campaign</h2>\n'
+        '  <p>The <a href="' + blob + 'campaign-maintenance/session-kits/campaign-playtester/README.md">'
+        'Campaign Playtester</a> ran on the fictional <a href="' + blob
+        + 'examples/first-campaign/README.md">first-campaign walkthrough</a>. It drafted one '
+        f'parent report and {len(findings)} sub-issues, each with evidence and potential '
+        'solutions. These images show the drafts; nothing was filed. Read the full '
+        f'<a href="{blob}{DEMO_REPORT}">demo report</a>.</p>\n'
+        '  <div class="demo-grid">\n'
+        f'    <figure><a href="{blob}{parent_path}"><img src="{blob}{parent_path}?raw=true" '
+        f'alt="Draft parent issue: {html.escape(parent_title, quote=True)}, with a findings '
+        f'table and a sub-issues list" width="{width}" height="{height}" loading="lazy"></a>\n'
+        f'    <figcaption>{html.escape(parent_title)}</figcaption></figure>\n'
+        f'    <div><h3>Sub-issue images</h3><ol class="demo-list">{items}</ol></div>\n'
+        '  </div>\n'
+        '</section>'
+    )
+
+
 def render():
     entries = resources()
     controls = []
@@ -148,6 +202,7 @@ def render():
         )
     template = (HERE / "page.html").read_text(encoding="utf-8")
     return (template.replace("{{filters}}", "\n".join(controls))
+            .replace("{{demo}}", render_demo())
             .replace("{{cards}}", "\n".join(cards))
             .replace("{{count}}", str(len(entries))))
 
