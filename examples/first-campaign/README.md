@@ -65,7 +65,22 @@ Customize the player site using only approved player-facing information. Review
 all site files and the rendered pages. To keep this as a local exercise, stop
 here; publishing the site requires a separate explicit decision and setup.
 
-## 4. Check the boundaries
+## 4. Playtest the whole campaign
+
+Before the first session, run the
+[Campaign Playtester](../../campaign-maintenance/session-kits/campaign-playtester/README.md)
+on the campaign folder. This walkthrough includes a short, deliberately flawed
+draft of the campaign in [`campaign/`](campaign/README.md). The
+[demo report](../../campaign-maintenance/session-kits/campaign-playtester/example-report.md)
+is the result of running the playtester on `examples/first-campaign`. It shows
+the parent issue and the ten sub-issues it drafted, each with two or three
+potential solutions. The DM decides which findings to file and which fixes,
+if any, become canon.
+
+Run it only in the private DM workspace. Findings contain spoilers, and issues
+are visible to everyone who can read the repository.
+
+## 5. Check the boundaries
 
 - Copying resources does not grant repository access or activate workflows,
   automations, Canvases, or Pages.
@@ -73,7 +88,8 @@ here; publishing the site requires a separate explicit decision and setup.
   unlinked file, branch, hidden panel, or old commit.
 - The DM approves the exact material shared with players. AI suggestions and
   validator output do not replace that review.
-- This guide is a workflow example, not prewritten campaign canon. Keep the
+- This guide is a workflow example, not prewritten campaign canon. The
+  `campaign/` draft is flawed on purpose for the playtester demo. Keep the
   fictional name and any sample content out of real campaign releases unless
   deliberately adapted and reviewed.
 
