@@ -2,6 +2,8 @@
 
 A curated collection of high-quality **GitHub Copilot** instruction files and custom agents for **Dungeons & Dragons** — covering campaign creation, campaign maintenance, and running actual sessions.
 
+🔎 **[Browse the searchable resource catalog](https://beardofedu.github.io/awesome-dnd-copilot/)** — rebuilt automatically from `main` so it always lists every instruction file, agent, session kit, and template.
+
 ## What's in here?
 
 Each folder contains ready-to-use Copilot files. Copy what you need into your own repository's `.github/` directory.
