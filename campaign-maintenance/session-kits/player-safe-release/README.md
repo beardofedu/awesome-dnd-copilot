@@ -114,7 +114,7 @@ python3 validate_export.py example
 ```
 
 Its manifest covers the exact bytes of both `example/approved-export/session-01.md`
-and the example folder's `README.md`. If either file changes, validation
+and `example/approved-export/README.md`. If either file changes, validation
 intentionally fails until a DM reviews the new bytes and replaces its digest.
 Real exports need only the files the DM explicitly approves and lists; a
 README is not required.
