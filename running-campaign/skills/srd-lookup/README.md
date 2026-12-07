@@ -14,6 +14,7 @@ In your own campaign repository, this folder belongs at
 | `SKILL.md` | Skill definition: when to use it, inputs, how to run it, how to cite results |
 | `srd_lookup.py` | Dependency-free Python 3.9+ command-line lookup tool that prints JSON |
 | `tests/test_srd_lookup.py` | Offline unit tests (network calls are mocked) |
+| `tests/README.md` | How to run the tests and their limits |
 
 ## Network and privacy
 

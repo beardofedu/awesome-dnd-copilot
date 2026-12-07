@@ -96,6 +96,8 @@ def resources():
                                 ["DM"], ["Copy-in instructions"],
                                 ["Repository instructions"]))
         for path in sorted((ROOT / folder / "agents").glob("*.md")):
+            if path.name == "README.md":
+                continue
             relative = path.relative_to(ROOT).as_posix()
             entries.append(resource(relative, [phase],
                                     AUDIENCES.get(relative, ["DM"]),

@@ -100,7 +100,8 @@ def discover(source):
         parts = path.parts
         if len(parts) == 2 and parts[1] == "copilot-instructions.md" and not parts[0].startswith("."):
             profiles[parts[0]] = path
-        elif len(parts) == 3 and parts[1] == "agents" and path.suffix == ".md":
+        elif (len(parts) == 3 and parts[1] == "agents" and path.suffix == ".md"
+              and path.name != "README.md"):
             agents[f"{parts[0]}/{parts[2]}"] = path
         elif len(parts) >= 4 and parts[1] == "session-kits":
             kits.setdefault(f"{parts[0]}/{parts[2]}", []).append(path)

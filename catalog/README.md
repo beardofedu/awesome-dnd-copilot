@@ -57,7 +57,8 @@ the pinned Primer versions in `package.json`, run `npm ci --prefix catalog` and
 `python3 catalog/vendor_primer.py`, then commit `vendor/`. The script keeps only
 the Primer tokens the catalog uses and fails if any token is undefined.
 
-The generator discovers all three phase profiles, their custom agents, and root session-kit READMEs. Titles and
+The generator discovers all three phase profiles, their custom agents (not
+agent-folder README guides), and root session-kit READMEs. Titles and
 introductions come from the current source Markdown (agent summaries use their
 front-matter descriptions); setup and feature tags follow shipped kit files.
 A demo section above the filters links the Campaign Playtester issue images in

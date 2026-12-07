@@ -18,6 +18,7 @@ as unsupported, and the report never declares an encounter fair or safe.
   The budget numbers are illustrative only, not published values.
 - `tests/test_encounter_budget.py` — validation, budget math, enumeration
   bounds, multiplier, and example-output tests.
+- `tests/README.md` — how to run those tests.
 
 ## Install
 

@@ -12,6 +12,7 @@ what is canon. The DM adjudicates every finding.
 | `check_canon.py` | Python standard-library manifest checker |
 | `canon.example.json` | Fictional example with both canon and draft claims |
 | `tests/test_check_canon.py` | Focused standard-library tests |
+| `tests/README.md` | How to run the tests and their limits |
 | `workflow.template.yml` | Optional GitHub Actions template; inactive here |
 | `../../agents/canon-consistency.md` | Optional custom agent, installed separately |
 
