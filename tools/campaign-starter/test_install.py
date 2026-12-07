@@ -145,6 +145,20 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(installer.main(["--list"]), 0)
         self.assertIn("Profiles:", output.getvalue())
 
+    def test_agent_directory_readmes_are_not_discovered_or_installable(self):
+        for phase in ("campaign-creation", "campaign-maintenance", "running-campaign"):
+            self.write(f"{phase}/agents/README.md", "folder guide")
+        self.commit()
+        agents = installer.discover(self.source)[1]
+        self.assertIn("campaign-creation/world-builder.md", agents)
+        self.assertFalse(any(name.endswith("/README.md") for name in agents))
+        with self.assertRaisesRegex(installer.InstallError, "Unknown agent"):
+            self.plan(agents=["campaign-creation/README.md"])
+        with mock.patch.object(installer, "SOURCE", self.source), contextlib.redirect_stdout(
+                io.StringIO()) as output:
+            self.assertEqual(installer.main(["--list"]), 0)
+        self.assertNotIn("campaign-creation/README.md", output.getvalue())
+
     def test_prompts_and_skills_install_to_github_folders(self):
         self.write("running-campaign/prompts/quick-loot.prompt.md", "loot prompt")
         self.write("running-campaign/prompts/notes.md", "not a prompt file")

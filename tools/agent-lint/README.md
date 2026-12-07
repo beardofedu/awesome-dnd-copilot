@@ -11,7 +11,7 @@ python3 -m unittest discover -s tools/agent-lint -p 'test_*.py' -v
 
 ## What it checks
 
-**Custom agents** (`<phase>/agents/*.md`):
+**Custom agents** (`<phase>/agents/*.md`, excluding the folder's `README.md`):
 
 - YAML front matter is present, with non-empty `name` and `description`.
 - `tools` is a list. Each entry is a built-in alias (`execute`, `read`, `edit`,

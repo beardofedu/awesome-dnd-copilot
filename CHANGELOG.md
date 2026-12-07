@@ -8,6 +8,8 @@ instructions and the maintainer checklist.
 
 ### Added
 
+- Folder-specific README guides covering contents, installation, and first
+  steps throughout the library, including contributor and test directories.
 - A changelog and guide for pinning library snapshots and preparing tagged
   releases.
 - A Campaign Playtester agent and kit that runs player-persona playthroughs of

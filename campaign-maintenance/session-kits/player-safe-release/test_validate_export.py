@@ -11,7 +11,15 @@ EXAMPLE = HERE / "example"
 
 class ValidateExportTests(unittest.TestCase):
     def test_fictional_example_is_valid(self):
-        self.assertEqual(validate_export.validate_export(EXAMPLE), 1)
+        self.assertEqual(validate_export.validate_export(EXAMPLE), 2)
+
+    def test_example_readme_must_be_listed_in_the_manifest(self):
+        manifest = json.loads((EXAMPLE / validate_export.MANIFEST_NAME).read_text(encoding="utf-8"))
+        manifest["files"] = [entry for entry in manifest["files"]
+                             if entry["path"] != "approved-export/README.md"]
+        with patch.object(validate_export, "_read_manifest", return_value=manifest):
+            with self.assertRaisesRegex(validate_export.ValidationError, "unlisted=.*README.md"):
+                validate_export.validate_export(EXAMPLE)
 
     def test_changed_bytes_fail_hash_check(self):
         export_file = EXAMPLE / "approved-export" / "session-01.md"

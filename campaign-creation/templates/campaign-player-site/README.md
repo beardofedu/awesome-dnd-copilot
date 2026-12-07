@@ -62,7 +62,9 @@ and customization prompt.
 | `docs/world.html` | Places, NPCs, and factions the party already knows |
 | `docs/rules.html` | Explicit rules version, house rulings, and authorized references |
 | `docs/safety.html` | General table procedures, not personal disclosures |
+| `docs/README.md` | Overview and local preview steps for the site |
 | `docs/assets/style.css` | Shared colors, responsive layout, navigation, print styling |
+| `docs/assets/README.md` | Guidance for editing or adding site assets |
 | `docs/.nojekyll` | Publish these files without Jekyll processing |
 
 Replace the fictional content, page titles, campaign brand, rules version, and

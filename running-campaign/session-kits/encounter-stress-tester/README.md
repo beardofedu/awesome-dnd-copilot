@@ -25,6 +25,7 @@ not combat predictions.
   prompt. It proposes alternatives but never runs combat or changes canon.
 - `tests/test_encounter_stress_tester.py` — focused validation and arithmetic
   tests.
+- `tests/README.md` — how to run those tests.
 - `workflow-dispatch.yml.example` — opt-in, manual-only workflow template. It
   is not an active library workflow.
 

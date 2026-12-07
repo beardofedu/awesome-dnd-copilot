@@ -81,6 +81,11 @@ class LintTest(unittest.TestCase):
         (self.agents / "a.md").write_text("# Title\n", encoding="utf-8")
         self.assertIn("missing YAML front matter", check_agents.run(self.root)[0])
 
+    def test_agent_directory_readme_is_not_linted_as_an_agent(self):
+        self.write_agent("a.md")
+        (self.agents / "README.md").write_text("# Agent guide\n", encoding="utf-8")
+        self.assertEqual(check_agents.run(self.root), [])
+
     def test_prompt_files(self):
         prompts = self.root / "running-campaign" / "prompts"
         prompts.mkdir()

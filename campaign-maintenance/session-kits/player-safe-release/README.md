@@ -113,10 +113,11 @@ directory, verify it with:
 python3 validate_export.py example
 ```
 
-Its manifest digest is for the exact bytes of
-`example/approved-export/session-01.md`. If you edit or reformat that file,
-validation intentionally fails until a DM reviews the new bytes and replaces
-the digest through the approval process.
+Its manifest covers the exact bytes of both `example/approved-export/session-01.md`
+and `example/approved-export/README.md`. If either file changes, validation
+intentionally fails until a DM reviews the new bytes and replaces its digest.
+Real exports need only the files the DM explicitly approves and lists; a
+README is not required.
 
 For approval, `approved_by` and `approved_on` are plain claims, not signatures
 or authenticated attestations. Keep the approved source and review trail in the

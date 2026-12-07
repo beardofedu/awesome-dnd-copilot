@@ -67,7 +67,8 @@ required. Profiles install as the single
 kits under `.github/session-kits/`, prompt files under `.github/prompts/`, and
 whole skills under `.github/skills/<name>/`. A skill that wraps a session kit
 is refused unless that kit is also selected or already installed in the
-destination. `--list` shows prompt and skill identifiers. Any kit workflow files remain templates
+destination. `--list` shows prompt and skill identifiers; an agent folder's
+`README.md` is a guide, not a selectable agent. Any kit workflow files remain templates
 inside that kit, never under `.github/workflows/`. The empty starter installs
 its README, metadata, and DM workspace at the destination root. Kit samples are
 fictional, not approved canon. The installer does not create a GitHub repository,

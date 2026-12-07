@@ -10,6 +10,8 @@ audience, setup, and limitations clear.
   duplicates the library.
 - Use fictional examples only. Do not include campaign secrets, player
   personal information, credentials, or private campaign material.
+- Keep each folder's README accurate about its contents and first steps,
+  including folders that are for contributors rather than installation.
 - Keep each resource's setup instructions with the resource. Explain its
   destination, prerequisites, activation steps, and any human review required.
 - Make clear whether a resource is for a DM, players, or shared use. Audience
@@ -24,6 +26,7 @@ audience, setup, and limitations clear.
   or `github/*`. Copilot silently ignores unknown names such as a bare
   `github`. `tools: []` turns off every tool, so add a trailing comment
   explaining why. Handoff `agent` values must match another agent's `name`.
+  An agent directory's `README.md` is a folder guide, not an installable agent.
 - Put prompt files in `<phase>/prompts/<name>.prompt.md` with a `description`.
   Put Agent Skills in `<phase>/skills/<name>/SKILL.md`, where `name` matches
   the folder. A skill that runs a session kit's script declares

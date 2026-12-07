@@ -17,6 +17,10 @@ repository root, and website files go in `docs/`. See the placement table below.
 | [`campaign-maintenance/`](./campaign-maintenance/) | Track story arcs, manage session notes, and keep lore consistent |
 | [`running-campaign/`](./running-campaign/) | Run sessions, improvise encounters, voice NPCs, and narrate scenes |
 
+Every tracked folder has a README describing its contents and first steps.
+Folders for tests, examples, and repository infrastructure are guides for
+working on the library, not additional Copilot agents.
+
 ## Choose a starting point
 
 | If you want to... | Start here |
@@ -125,7 +129,9 @@ cp campaign-creation/copilot-instructions.md /path/to/your-repo/.github/copilot-
 
 ### Custom Agents (`agents/*.md`)
 
-Each `agents/` subdirectory contains individual Copilot agent definition files. Copy any agents you want to use into your own repo at `.github/agents/`.
+Each `agents/` subdirectory contains individual Copilot agent definition files.
+Copy only the agents you want to use into your own repo at `.github/agents/`;
+the folder's `README.md` is a guide, not an agent.
 
 ```bash
 # Copy one selected agent into a fresh destination

@@ -34,7 +34,9 @@ class CatalogTests(unittest.TestCase):
             expected.add(f"{phase}/copilot-instructions.md")
             for pattern in ("agents/*.md", "session-kits/*/README.md"):
                 expected.update(path.relative_to(build.ROOT).as_posix()
-                                for path in (build.ROOT / phase).glob(pattern))
+                                for path in (build.ROOT / phase).glob(pattern)
+                                if pattern != "agents/*.md" or path.name != "README.md")
+            self.assertNotIn(f"{phase}/agents/README.md", paths)
         self.assertTrue(expected.issubset(paths))
 
     def test_links_resolve_to_real_resources_and_assets(self):

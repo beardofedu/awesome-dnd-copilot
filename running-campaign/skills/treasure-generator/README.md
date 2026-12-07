@@ -19,6 +19,7 @@ unsupported.
 - `output.example.json` — generated with `--seed 4207 --table smugglers-cache --rolls 3`.
 - `tests/test_treasure_generator.py` — dice parsing, determinism, weighting,
   references, cycles, depth, validation, and example-output tests.
+- `tests/README.md` — how to run those tests.
 
 ## Install
 

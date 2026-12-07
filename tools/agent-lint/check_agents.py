@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check Copilot customization files in this repository for common mistakes.
 
-Checks custom agents (`<phase>/agents/*.md`), prompt files
+Checks custom agents (`<phase>/agents/*.md`, except README.md), prompt files
 (`<phase>/prompts/*.prompt.md`), and Agent Skills (`<phase>/skills/*/SKILL.md`).
 Uses only the Python standard library, so front matter is parsed with a small
 YAML subset reader that covers the shapes these files use.
@@ -240,6 +240,8 @@ def run(root: Path) -> list[str]:
     handoffs: list[tuple[Path, str]] = []
     for phase in PHASES:
         for path in sorted((root / phase / "agents").glob("*.md")):
+            if path.name == "README.md":
+                continue
             errors, data = check_agent(path)
             problems += [f"{path.relative_to(root)}: {e}" for e in errors]
             if not data:
