@@ -13,7 +13,6 @@ other filenames. All tracked files beneath the selected kit are copied.
 Discovery checks these structural signals, not semantic completeness; review
 the kit's instructions and contents before use. Source and destination must
 not contain symlink components; selected source files must be ordinary files.
-The `README.md` in an `agents/` folder is a guide, not a discoverable agent.
 Every installation also includes the root `LICENSE`; retain it when sharing
 copied original material. For manual copies, follow the
 [attribution guidance](../../ATTRIBUTION.md).
@@ -68,7 +67,8 @@ required. Profiles install as the single
 kits under `.github/session-kits/`, prompt files under `.github/prompts/`, and
 whole skills under `.github/skills/<name>/`. A skill that wraps a session kit
 is refused unless that kit is also selected or already installed in the
-destination. `--list` shows prompt and skill identifiers. Any kit workflow files remain templates
+destination. `--list` shows prompt and skill identifiers; an agent folder's
+`README.md` is a guide, not a selectable agent. Any kit workflow files remain templates
 inside that kit, never under `.github/workflows/`. The empty starter installs
 its README, metadata, and DM workspace at the destination root. Kit samples are
 fictional, not approved canon. The installer does not create a GitHub repository,
